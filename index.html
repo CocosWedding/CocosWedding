@@ -1,1019 +1,1389 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vanessa & Alejandro — Coco's Wedding · 26.06.2027</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Pinyon+Script&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #E1D5BF;
-      --bg-card: #EFE7D8;
-      --bg-soft: #E9DEC9;
-      --lemon: #F3DC99;
-      --olive: #7C8149;
-      --olive-dark: #636838;
-      --gold: #BF8414;
-      --ink: #3B1E03;
-      --ink-muted: #6C523B;
-      --line: rgba(124, 129, 73, 0.28);
-      --shadow: 0 14px 34px rgba(59, 30, 3, 0.08);
-      --radius: 14px;
-    }
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Vanessa & Alejandro · 26 de junio de 2027</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com" />
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+ <style>
+   :root {
+     --cream: #FBF7EF;
+     --cream-card: #F6EFE2;
+     --lemon-tint: #F7E8BC;
+     --lemon-stripe: rgba(243, 220, 153, 0.38);
+     --olive: #6D733E;
+     --olive-dark: #54592E;
+     --olive-deep: #4A4F27;
+     --gold: #BF8414;
+     --ink: #3B2818;
+     --ink-soft: #6E6256;
+     --border-olive: rgba(109, 115, 62, 0.35);
+     --border-light: rgba(109, 115, 62, 0.18);
+   }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+   * { box-sizing: border-box; margin: 0; padding: 0; }
+   html { scroll-behavior: smooth; }
 
-    body {
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(rgba(124, 129, 73, 0.06) 1px, transparent 0),
-        radial-gradient(rgba(191, 132, 20, 0.05) 1px, transparent 0);
-      background-size: 32px 32px;
-      background-position: 0 0, 16px 16px;
-      color: var(--ink);
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 19px;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
+   body {
+     background-color: var(--cream);
+     color: var(--ink);
+     font-family: 'Cormorant Garamond', Georgia, serif;
+     font-size: 19px;
+     line-height: 1.65;
+     -webkit-font-smoothing: antialiased;
+   }
 
-    /* ---------- SOBRE INTERACTIVO INICIAL ---------- */
-    #invite-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #D8CBB3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      transition: opacity 0.85s ease, visibility 0.85s ease;
-    }
-    #invite-overlay.opened {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .envelope-card {
-      position: relative;
-      width: 100%;
-      max-width: 480px;
-      aspect-ratio: 4 / 3;
-      background: linear-gradient(145deg, #EFE6D5 0%, #DFD1B7 100%);
-      border-radius: 12px;
-      box-shadow: 0 28px 65px rgba(59, 30, 3, 0.25);
-      border: 1px solid rgba(191, 132, 20, 0.35);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      overflow: hidden;
-      transition: transform 0.4s ease;
-    }
-    .envelope-card:hover { transform: scale(1.015); }
-    .envelope-flap {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 54%;
-      background: linear-gradient(180deg, #E6D8BE 0%, #D9C8A9 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 1px solid rgba(59, 30, 3, 0.12);
-      transform-origin: top;
-      transition: transform 0.7s ease;
-    }
-    #invite-overlay.opening .envelope-flap { transform: rotateX(180deg); }
-    .wax-seal {
-      position: relative;
-      z-index: 2;
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #E0AE42, #B67B10 65%, #895906 100%);
-      box-shadow: 0 8px 20px rgba(59, 30, 3, 0.35), inset 0 2px 5px rgba(255, 244, 214, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFF6DF;
-      font-family: 'Pinyon Script', cursive;
-      font-size: 2rem;
-      letter-spacing: 1px;
-      border: 3px double rgba(255, 240, 200, 0.55);
-      animation: pulseSeal 2.4s infinite ease-in-out;
-    }
-    @keyframes pulseSeal {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-    .envelope-hint {
-      position: relative;
-      z-index: 2;
-      margin-top: 22px;
-      text-align: center;
-      color: var(--ink);
-    }
-    .envelope-hint span {
-      display: block;
-      font-size: 0.78rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--olive-dark);
-      font-weight: 600;
-    }
+   .container {
+     width: 100%;
+     max-width: 780px;
+     margin: 0 auto;
+     padding: 0 22px;
+   }
 
-    /* ---------- LAYOUT & TIPOGRAFÍA ---------- */
-    .container {
-      width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 22px;
-    }
-    section {
-      padding: 74px 0;
-      position: relative;
-    }
-    .eyebrow {
-      display: block;
-      text-align: center;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--olive);
-      margin-bottom: 6px;
-    }
-    .script-title {
-      font-family: 'Pinyon Script', cursive;
-      font-size: clamp(3rem, 7vw, 4.4rem);
-      font-weight: 400;
-      color: var(--olive);
-      text-align: center;
-      line-height: 1.1;
-      margin-bottom: 14px;
-    }
-    .section-lead {
-      text-align: center;
-      max-width: 620px;
-      margin: 0 auto 42px;
-      color: var(--ink-muted);
-      font-size: 1.12rem;
-    }
-    .divider-olive {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin: 0 auto;
-      max-width: 320px;
-      opacity: 0.75;
-    }
-    .divider-olive::before, .divider-olive::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--line);
-    }
+   /* ---------- TIPOGRAFÍA EDITORIAL ---------- */
+   .kicker {
+     font-family: 'Montserrat', sans-serif;
+     font-size: 0.68rem;
+     font-weight: 500;
+     letter-spacing: 0.28em;
+     text-transform: uppercase;
+     color: var(--ink-soft);
+     display: block;
+     text-align: center;
+     margin-bottom: 10px;
+   }
 
-    /* ---------- NAVEGACIÓN SUPERIOR ---------- */
-    nav.topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(225, 213, 191, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-    nav.topbar ul {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px 24px;
-      list-style: none;
-      padding: 12px 16px;
-    }
-    nav.topbar a {
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    nav.topbar a:hover { color: var(--olive); }
+   .section-title {
+     font-family: 'Cormorant Garamond', Georgia, serif;
+     font-style: italic;
+     font-weight: 400;
+     font-size: clamp(2.3rem, 5vw, 3.1rem);
+     color: var(--olive);
+     text-align: center;
+     line-height: 1.15;
+   }
 
-    /* ---------- HERO / PORTADA ---------- */
-    .hero {
-      text-align: center;
-      padding: 64px 20px 80px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-corner {
-      position: absolute;
-      width: 170px;
-      opacity: 0.55;
-      pointer-events: none;
-    }
-    .hero-corner.tl { top: 0; left: 0; }
-    .hero-corner.tr { top: 0; right: 0; transform: scaleX(-1); }
-    .hero-badge {
-      display: inline-block;
-      font-size: 0.85rem;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: var(--olive-dark);
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-    .hero h1 {
-      font-family: 'Pinyon Script', cursive;
-      font-size: clamp(3.6rem, 9vw, 6.2rem);
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.05;
-      margin-bottom: 8px;
-    }
-    .hero-location {
-      font-size: 1rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--olive-dark);
-      font-weight: 600;
-    }
-    .hero-subtitle {
-      font-family: 'Pinyon Script', cursive;
-      font-size: 2.1rem;
-      color: var(--gold);
-      margin: 4px 0 22px;
-    }
-    .hero-date-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-      padding: 10px 28px;
-      border-top: 1px solid var(--gold);
-      border-bottom: 1px solid var(--gold);
-      font-size: 1.15rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
+   .tiny-rule {
+     width: 34px;
+     height: 1px;
+     background: var(--border-olive);
+     margin: 16px auto 26px;
+   }
 
-    /* ---------- CUENTA ATRÁS ---------- */
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      max-width: 580px;
-      margin: 34px auto 0;
-    }
-    .cd-box {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--gold);
-      border-radius: 10px;
-      padding: 16px 8px;
-      box-shadow: var(--shadow);
-    }
-    .cd-num {
-      display: block;
-      font-size: clamp(1.9rem, 4vw, 2.6rem);
-      font-weight: 600;
-      color: var(--olive-dark);
-      line-height: 1.1;
-    }
-    .cd-lbl {
-      font-size: 0.75rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
+   .lead-text {
+     text-align: center;
+     max-width: 520px;
+     margin: 0 auto 34px;
+     color: var(--ink-soft);
+     font-size: 1.05rem;
+     line-height: 1.6;
+   }
 
-    /* ---------- NUESTRA HISTORIA ---------- */
-    .story-card {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 46px 34px;
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: center;
-      box-shadow: var(--shadow);
-      position: relative;
-    }
-    .story-card p {
-      font-size: 1.2rem;
-      margin-bottom: 18px;
-      color: var(--ink);
-    }
-    .story-card p:last-child { margin-bottom: 0; font-style: italic; color: var(--olive-dark); font-weight: 600; }
+   /* ---------- SEPARADOR CORAZÓN OLIVA ---------- */
+   .heart-divider {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     padding: 18px 20px;
+     background: transparent;
+   }
+   .heart-divider svg {
+     width: 100%;
+     max-width: 440px;
+     height: 36px;
+   }
 
-    /* ---------- TARJETAS GENERALES (CEREMONIA, BANQUETE, HOTELES) ---------- */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 26px;
-    }
-    .card {
-      background: var(--bg-card);
-      border-top: 3px solid var(--gold);
-      border-radius: 6px 6px var(--radius) var(--radius);
-      padding: 32px 28px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .card h3 {
-      font-size: 1.55rem;
-      font-weight: 600;
-      color: var(--olive-dark);
-      margin-bottom: 6px;
-      line-height: 1.25;
-    }
-    .card-time {
-      display: inline-block;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: 0.1em;
-      margin-bottom: 12px;
-    }
-    .card p { color: var(--ink); margin-bottom: 12px; }
+   /* ---------- FONDO RAYAS VERTICALES SUAVES ---------- */
+   .striped-band {
+     background-color: var(--cream);
+     background-image: repeating-linear-gradient(
+       90deg,
+       transparent 0px,
+       transparent 22px,
+       var(--lemon-stripe) 22px,
+       var(--lemon-stripe) 44px
+     );
+     padding: 64px 0 70px;
+     position: relative;
+   }
+   .striped-band::before,
+   .striped-band::after {
+     content: "";
+     position: absolute;
+     left: 0; right: 0;
+     height: 36px;
+     pointer-events: none;
+   }
+   .striped-band::before {
+     top: 0;
+     background: linear-gradient(180deg, var(--cream) 0%, transparent 100%);
+   }
+   .striped-band::after {
+     bottom: 0;
+     background: linear-gradient(0deg, var(--cream) 0%, transparent 100%);
+   }
 
-    /* ---------- BOTONES ---------- */
-    .btn {
-      display: inline-block;
-      background: var(--olive);
-      color: #FAF6EE;
-      text-decoration: none;
-      border: none;
-      border-radius: 4px;
-      padding: 12px 22px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      cursor: pointer;
-      text-align: center;
-      transition: background 0.25s, transform 0.15s;
-    }
-    .btn:hover { background: var(--olive-dark); transform: translateY(-1px); }
-    .btn-outline {
-      background: transparent;
-      color: var(--olive-dark);
-      border: 1px solid var(--olive);
-    }
-    .btn-outline:hover { background: var(--olive); color: #FAF6EE; }
+   /* ---------- 1. HERO / PORTADA ---------- */
+   .hero {
+     padding: 36px 18px 0;
+     background: var(--cream);
+     text-align: center;
+   }
+   .hero-frame {
+     max-width: 680px;
+     margin: 0 auto;
+     border: 1px solid var(--border-olive);
+     border-bottom: none;
+     padding: 36px 20px 0;
+     position: relative;
+   }
+   .pill-badge {
+     display: inline-block;
+     background: var(--olive);
+     color: #FAF7F0;
+     font-family: 'Montserrat', sans-serif;
+     font-size: 0.65rem;
+     font-weight: 500;
+     letter-spacing: 0.26em;
+     text-transform: uppercase;
+     padding: 8px 22px;
+     border-radius: 999px;
+     margin-bottom: 28px;
+   }
+   .hero-names {
+     font-family: 'Cormorant Garamond', Georgia, serif;
+     font-style: italic;
+     font-weight: 400;
+     font-size: clamp(3.3rem, 8vw, 5rem);
+     color: var(--olive);
+     line-height: 1.02;
+   }
+   .hero-amp {
+     display: block;
+     font-size: 1.8rem;
+     color: var(--olive);
+     opacity: 0.85;
+     margin: 6px 0;
+   }
+   .hero-date {
+     margin-top: 22px;
+     font-family: 'Montserrat', sans-serif;
+     font-size: 0.85rem;
+     letter-spacing: 0.22em;
+     color: var(--ink-soft);
+     font-weight: 400;
+   }
+   .hero-illustration {
+     margin-top: 26px;
+     width: 100%;
+     max-width: 620px;
+     display: block;
+     margin-left: auto;
+     margin-right: auto;
+   }
 
-    /* ---------- CRONOGRAMA / TIMELINE ---------- */
-    .timeline {
-      max-width: 680px;
-      margin: 0 auto;
-      position: relative;
-      padding-left: 28px;
-      border-left: 2px solid var(--gold);
-    }
-    .tl-item {
-      position: relative;
-      margin-bottom: 32px;
-      background: var(--bg-card);
-      padding: 20px 24px;
-      border-radius: 10px;
-      box-shadow: var(--shadow);
-    }
-    .tl-item:last-child { margin-bottom: 0; }
-    .tl-item::before {
-      content: "";
-      position: absolute;
-      left: -36px;
-      top: 24px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--olive);
-      border: 3px solid var(--bg);
-      box-shadow: 0 0 0 2px var(--gold);
-    }
-    .tl-head {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-      margin-bottom: 4px;
-    }
-    .tl-hour {
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: var(--gold);
-    }
-    .tl-title {
-      font-weight: 700;
-      font-size: 1.3rem;
-      color: var(--olive-dark);
-    }
-    .tl-note { color: var(--ink-muted); font-size: 1.05rem; }
+   /* ---------- 2. CUENTA ATRÁS ---------- */
+   .countdown-band {
+     background: var(--olive-deep);
+     color: #FAF7F0;
+     padding: 40px 18px 46px;
+     text-align: center;
+   }
+   .countdown-band .kicker {
+     color: rgba(250, 247, 240, 0.82);
+     margin-bottom: 22px;
+   }
+   .cd-row {
+     display: grid;
+     grid-template-columns: repeat(4, 1fr);
+     max-width: 560px;
+     margin: 0 auto;
+   }
+   .cd-cell {
+     padding: 4px 8px;
+     border-right: 1px solid rgba(250, 247, 240, 0.25);
+   }
+   .cd-cell:last-child { border-right: none; }
+   .cd-val {
+     display: block;
+     font-family: 'Cormorant Garamond', Georgia, serif;
+     font-style: italic;
+     font-size: clamp(2rem, 5vw, 2.8rem);
+     line-height: 1.1;
+     color: #FFFFFF;
+   }
+   .cd-unit {
+     display: block;
+     font-family: 'Montserrat', sans-serif;
+     font-size: 0.62rem;
+     letter-spacing: 0.22em;
+     text-transform: uppercase;
+     color: rgba(250, 247, 240, 0.78);
+     margin-top: 6px;
+   }
 
-    /* ---------- ALOJAMIENTO (ESTILO EXACTO DE LA IMAGEN) ---------- */
-    .hotel-discount {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 3.1rem;
-      font-weight: 500;
-      color: var(--olive);
-      line-height: 1;
-      margin: 6px 0 4px;
-    }
-    .hotel-sub {
-      font-size: 1.02rem;
-      color: var(--ink);
-      margin-bottom: 16px;
-    }
-    .hotel-list {
-      list-style: disc;
-      padding-left: 20px;
-      margin-bottom: 18px;
-      font-size: 1.02rem;
-    }
-    .hotel-list li { margin-bottom: 6px; }
-    .hotel-list a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .hotel-note-box {
-      background: var(--lemon);
-      padding: 14px 16px;
-      border-radius: 4px;
-      font-size: 0.98rem;
-      line-height: 1.45;
-      color: var(--ink);
-      margin-bottom: 20px;
-    }
-    .hotels-footer-note {
-      text-align: center;
-      margin-top: 28px;
-      font-size: 1.02rem;
-      color: var(--ink-muted);
-    }
+   /* ---------- 3. NUESTRA HISTORIA ---------- */
+   .story-section {
+     padding: 68px 0 36px;
+     text-align: center;
+   }
+   .story-body {
+     max-width: 540px;
+     margin: 0 auto;
+     color: var(--ink-soft);
+     font-size: 1.08rem;
+     line-height: 1.75;
+   }
+   .story-body p { margin-bottom: 20px; }
+   .story-body p:last-child { margin-bottom: 0; }
+   .illustration-band {
+     max-width: 680px;
+     margin: 44px auto 0;
+     padding: 0 12px;
+   }
+   .illustration-band svg {
+     width: 100%;
+     height: auto;
+     display: block;
+   }
 
-    /* ---------- AUTOBUSES (PENDIENTE) ---------- */
-    .bus-pending {
-      background: var(--bg-card);
-      border: 1px dashed var(--olive);
-      border-radius: var(--radius);
-      padding: 36px 28px;
-      max-width: 680px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .badge-soon {
-      display: inline-block;
-      background: var(--lemon);
-      color: var(--ink);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      padding: 5px 14px;
-      border-radius: 99px;
-      margin-bottom: 12px;
-    }
+   /* ---------- 4. CUÁNDO Y DÓNDE ---------- */
+   .venue-block {
+     text-align: center;
+     max-width: 520px;
+     margin: 0 auto;
+     padding: 12px 16px;
+   }
+   .venue-time {
+     font-family: 'Montserrat', sans-serif;
+     font-size: 0.85rem;
+     letter-spacing: 0.14em;
+     color: var(--ink-soft);
+     margin: 4px 0 10px;
+   }
+   .venue-name {
+     font-family: 'Cormorant Garamond', Georgia, serif;
+     font-size: 1.95rem;
+     font-weight: 400;
+     color: var(--olive);
+     line-height: 1.2;
+     margin-bottom: 6px;
+   }
+   .venue-sub {
+     color: var(--ink-soft);
+     font-size: 1rem;
+     margin-bottom: 16px;
+   }
+   .map-link {
+     display: inline-block;
+     font-family: 'Montserrat', sans-serif;
+     font-size: 0.68rem;
+     font-weight: 500;
+     letter-spacing: 0.24em;
+     text-transform: uppercase;
+     color: var(--ink-soft);
+     text-decoration: none;
+     padding-bottom: 6px;
+     border-bottom: 1px solid var(--border-olive);
+     transition: color 0.2s, border-color 0.2s;
+   }
+   .map-link:hover {
+     color: var(--olive);
+     border-color: var(--olive);
+   }
+   .venue-dot {
+     width: 4px;
+     height: 4px;
+     border-radius: 50%;
+     background: var(--olive);
+     margin: 28px auto;
+   }
 
-    /* ---------- DETALLE / REGALO ---------- */
-    .gift-box {
-      background: var(--bg-card);
-      border-top: 3px solid var(--gold);
-      border-radius: var(--radius);
-      padding: 34px 28px;
-      max-width: 660px;
-      margin: 0 auto;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-    .iban-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 14px 18px;
-      margin: 18px 0 10px;
-      font-family: monospace;
-      font-size: 1rem;
-      letter-spacing: 0.06em;
-    }
+   /* ---------- 5. EL GRAN DÍA (CRONOGRAMA) ---------- */
+   .timeline-section {
+     padding: 58px 0 44px;
+     text-align: center;
+   }
+   .tl-list {
+     max-width: 480px;
+     margin: 34px auto 0;
+   }
+   .tl-step {
+     padding: 8px 16px;
+   }
+   .tl-hour {
+     font-family: 'Montserrat', sans-serif;
+     font-size: 0.78rem;
+     letter-spacing: 0.22em;
+     color: var(--ink-soft);
+     display: block;
+     margin-bottom: 4px;
+   }
+   .tl-name {
+     font-family: 'Cormorant Garamond', Georgia, serif;
+     font-size: 1.85rem;
+     font-weight: 400;
+     color: var(--olive);
+     margin-bottom: 8px;
+   }
+   .tl-desc {
+     color: var(--ink-soft);
+     font-size: 1.02rem;
+     line-height: 1.55;
+   }
+   .tl-vline {
+     width: 1px;
+     height: 44px;
+     background: var(--border-olive);
+     margin: 22px auto;
+   }
 
-    /* ---------- PREGUNTAS FRECUENTES (FAQ) ---------- */
-    .faq-wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    details.faq-item {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 18px 22px;
-      box-shadow: 0 6px 18px rgba(59, 30, 3, 0.04);
-    }
-    details.faq-item summary {
-      font-weight: 700;
-      font-size: 1.18rem;
-      color: var(--olive-dark);
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    details.faq-item summary::-webkit-details-marker { display: none; }
-    details.faq-item summary::after {
-      content: "+";
-      font-size: 1.5rem;
-      color: var(--gold);
-      font-weight: 400;
-    }
-    details.faq-item[open] summary::after { content: "−"; }
-    details.faq-item p {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-      color: var(--ink);
-    }
+   /* ---------- 6. CONFIRMACIÓN DE ASISTENCIA (RSVP) ---------- */
+   .rsvp-section {
+     padding: 36px 18px 68px;
+   }
+   .rsvp-box {
+     max-width: 600px;
+     margin: 0 auto;
+     background: var(--lemon-tint);
+     border: 1px solid var(--olive);
+     padding: 44px 28px 40px;
+   }
+   .rsvp-grid-2 {
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     gap: 14px;
+     margin-bottom: 18px;
+   }
+   .field-label {
+     display: block;
+     font-family: 'Montserrat', sans-serif;
+     font-size: 0.64rem;
+     font-weight: 500;
+     letter-spacing: 0.22em;
+     text-transform: uppercase;
+     color: var(--ink-soft);
+     margin-bottom: 7px;
+   }
+   .field-input {
+     width: 100%;
+     background: var(--cream);
+     border: 1px solid var(--border-olive);
+     padding: 13px 14px;
+     font-family: 'Cormorant Garamond', Georgia, serif;
+     font-size: 1.05rem;
+     color: var(--ink);
+     outline: none;
+   }
+   .field-input::placeholder { color: #A69B8E; }
+   .field-input:focus { border-color: var(--olive); }
 
-    /* ---------- FORMULARIO RSVP ---------- */
-    .rsvp-card {
-      background: var(--bg-card);
-      border-top: 3px solid var(--gold);
-      border-radius: var(--radius);
-      padding: 38px 30px;
-      max-width: 660px;
-      margin: 0 auto;
-      box-shadow: var(--shadow);
-    }
-    .form-group { margin-bottom: 18px; }
-    .form-group label {
-      display: block;
-      font-weight: 600;
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-      color: var(--ink);
-    }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid rgba(124, 129, 73, 0.45);
-      border-radius: 6px;
-      background: #FAF6EE;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.08rem;
-      color: var(--ink);
-    }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-    #rsvp-feedback {
-      display: none;
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: 8px;
-      background: var(--lemon);
-      text-align: center;
-      font-weight: 600;
-    }
+   .choice-btn {
+     background: var(--cream);
+     border: 1px solid var(--border-olive);
+     padding: 14px 12px;
+     font-family: 'Cormorant Garamond', Georgia, serif;
+     font-size: 1.12rem;
+     color: var(--ink);
+     cursor: pointer;
+     text-align: center;
+     transition: all 0.2s;
+   }
+   .choice-btn.active {
+     background: var(--olive);
+     color: #FAF7F0;
+     border-color: var(--olive);
+   }
 
-    /* ---------- FOOTER ---------- */
-    footer {
-      text-align: center;
-      padding: 48px 20px 64px;
-      border-top: 1px solid var(--line);
-      color: var(--ink-muted);
-    }
-    footer .script-title { font-size: 3rem; margin-bottom: 6px; }
+   .toggle-row {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     background: var(--cream);
+     border: 1px solid var(--border-olive);
+     padding: 13px 16px;
+     margin-bottom: 12px;
+     cursor: pointer;
+   }
+   .toggle-row span {
+     font-size: 1.08rem;
+     color: var(--ink);
+   }
+   .switch-pill {
+     width: 44px;
+     height: 24px;
+     border-radius: 999px;
+     background: #E5DEC9;
+     border: 1px solid var(--border-olive);
+     position: relative;
+     transition: background 0.25s;
+   }
+   .switch-pill::after {
+     content: "";
+     position: absolute;
+     top: 2px; left: 2px;
+     width: 18px; height: 18px;
+     border-radius: 50%;
+     background: var(--olive);
+     transition: transform 0.25s;
+   }
+   .toggle-row.on .switch-pill {
+     background: rgba(109, 115, 62, 0.22);
+   }
+   .toggle-row.on .switch-pill::after {
+     transform: translateX(20px);
+   }
 
-    @media (max-width: 740px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .countdown-grid { grid-template-columns: repeat(2, 1fr); max-width: 320px; }
-      section { padding: 54px 0; }
-      .hero-corner { width: 110px; }
-    }
-  </style>
+   .chips-wrap {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 9px;
+     margin-bottom: 20px;
+   }
+   .chip-btn {
+     background: var(--cream);
+     border: 1px solid var(--border-olive);
+     border-radius: 999px;
+     padding: 7px 16px;
+     font-family: 'Cormorant Garamond', Georgia, serif;
+     font-size: 1rem;
+     color: var(--ink);
+     cursor: pointer;
+     transition: all 0.2s;
+   }
+   .chip-btn.active {
+     background: var(--olive);
+     color: #FAF7F0;
+     border-color: var(--olive);
+   }
+
+   .submit-olive {
+     width: 100%;
+     background: var(--olive);
+     color: #FAF7F0;
+     border: none;
+     padding: 15px 20px;
+     font-family: 'Montserrat', sans-serif;
+     font-size: 0.72rem;
+     font-weight: 500;
+     letter-spacing: 0.26em;
+     text-transform: uppercase;
+     cursor: pointer;
+     margin-top: 12px;
+     transition: background 0.2s;
+   }
+   .submit-olive:hover { background: var(--olive-dark); }
+
+   #rsvp-ok {
+     display: none;
+     margin-top: 16px;
+     padding: 14px;
+     background: var(--cream);
+     border: 1px solid var(--olive);
+     text-align: center;
+     color: var(--olive-dark);
+     font-weight: 600;
+   }
+
+   /* ---------- 7. ALOJAMIENTO (CARRUSEL + TARJETA ENMARCADA) ---------- */
+   .info-section {
+     padding: 64px 0;
+     text-align: center;
+   }
+   .key-icon {
+     width: 68px;
+     height: 68px;
+     margin: 0 auto 14px;
+     display: block;
+   }
+   .framed-card {
+     max-width: 520px;
+     margin: 0 auto;
+     background: var(--cream);
+     border: 1px solid var(--border-olive);
+     padding: 36px 26px 34px;
+   }
+   .hotel-slide { display: none; }
+   .hotel-slide.active { display: block; }
+
+   .hotel-title {
+     font-size: 1.75rem;
+     font-weight: 400;
+     color: var(--olive);
+     margin-bottom: 6px;
+   }
+   .hotel-discount-tag {
+     font-family: 'Cormorant Garamond', Georgia, serif;
+     font-style: italic;
+     font-size: 2.3rem;
+     color: var(--olive-dark);
+     line-height: 1.1;
+     margin: 6px 0 4px;
+   }
+   .hotel-meta {
+     font-size: 0.98rem;
+     color: var(--ink-soft);
+     margin-bottom: 10px;
+   }
+   .hotel-phone {
+     display: inline-block;
+     color: var(--olive);
+     text-decoration: underline;
+     text-underline-offset: 3px;
+     font-size: 1rem;
+     margin-bottom: 14px;
+   }
+   .hotel-note {
+     font-style: italic;
+     color: var(--ink-soft);
+     font-size: 1rem;
+     line-height: 1.55;
+     margin-bottom: 16px;
+   }
+   .hotel-code-pill {
+     background: var(--lemon-tint);
+     padding: 10px 14px;
+     font-size: 0.94rem;
+     color: var(--ink);
+     margin-bottom: 22px;
+     border-radius: 4px;
+   }
+   .pill-outline-btn {
+     display: inline-block;
+     border: 1px solid var(--olive);
+     color: var(--olive);
+     background: transparent;
+     border-radius: 999px;
+     padding: 10px 28px;
+     font-family: 'Montserrat', sans-serif;
+     font-size: 0.68rem;
+     font-weight: 500;
+     letter-spacing: 0.24em;
+     text-transform: uppercase;
+     text-decoration: none;
+     cursor: pointer;
+     transition: all 0.2s;
+   }
+   .pill-outline-btn:hover {
+     background: var(--olive);
+     color: #FAF7F0;
+   }
+
+   .carousel-nav {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     gap: 16px;
+     margin-top: 22px;
+   }
+   .arrow-circle {
+     width: 38px;
+     height: 38px;
+     border-radius: 50%;
+     border: 1px solid var(--border-olive);
+     background: transparent;
+     color: var(--ink-soft);
+     font-size: 1rem;
+     cursor: pointer;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     transition: all 0.2s;
+   }
+   .arrow-circle:hover {
+     border-color: var(--olive);
+     color: var(--olive);
+   }
+   .dots {
+     display: flex;
+     gap: 7px;
+   }
+   .dot {
+     width: 6px;
+     height: 6px;
+     border-radius: 50%;
+     background: rgba(109, 115, 62, 0.25);
+   }
+   .dot.active { background: var(--olive); }
+
+   /* ---------- 8. TRANSPORTE / AUTOBUSES ---------- */
+   .bus-row {
+     display: flex;
+     justify-content: space-between;
+     align-items: baseline;
+     padding: 14px 0;
+     border-bottom: 1px solid var(--border-light);
+     text-align: left;
+     gap: 16px;
+   }
+   .bus-row:last-child { border-bottom: none; }
+   .bus-lbl {
+     font-family: 'Montserrat', sans-serif;
+     font-size: 0.64rem;
+     letter-spacing: 0.22em;
+     text-transform: uppercase;
+     color: var(--ink-soft);
+   }
+   .bus-val {
+     font-size: 1.05rem;
+     color: var(--ink);
+     text-align: right;
+   }
+
+   /* ---------- 9. DETALLES / REGALOS (ACORDEÓN) ---------- */
+   .gift-accordion {
+     max-width: 520px;
+     margin: 0 auto;
+     display: flex;
+     flex-direction: column;
+     gap: 12px;
+   }
+   details.editorial-acc {
+     background: var(--cream);
+     border: 1px solid var(--border-olive);
+     text-align: left;
+   }
+   details.editorial-acc summary {
+     list-style: none;
+     padding: 18px 22px;
+     font-size: 1.25rem;
+     color: var(--ink);
+     cursor: pointer;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+   }
+   details.editorial-acc summary::-webkit-details-marker { display: none; }
+   details.editorial-acc summary::after {
+     content: "⌄";
+     font-size: 1.2rem;
+     color: var(--ink-soft);
+     transition: transform 0.2s;
+   }
+   details.editorial-acc[open] summary::after { transform: rotate(180deg); }
+   .acc-body {
+     padding: 0 22px 20px;
+     border-top: 1px solid var(--border-light);
+     padding-top: 14px;
+     font-size: 1.02rem;
+     color: var(--ink-soft);
+   }
+
+   /* ---------- 10. PREGUNTAS FRECUENTES (FAQ) ---------- */
+   .faq-list {
+     max-width: 540px;
+     margin: 0 auto;
+     display: flex;
+     flex-direction: column;
+     gap: 12px;
+   }
+   details.faq-box {
+     background: var(--cream);
+     border: 1px solid var(--border-olive);
+     text-align: left;
+   }
+   details.faq-box summary {
+     list-style: none;
+     padding: 18px 22px;
+     font-size: 1.2rem;
+     color: var(--ink);
+     cursor: pointer;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+   }
+   details.faq-box summary::-webkit-details-marker { display: none; }
+   details.faq-box summary::after {
+     content: "+";
+     font-size: 1.4rem;
+     color: var(--olive);
+     font-weight: 400;
+   }
+   details.faq-box[open] summary::after { content: "−"; }
+   details.faq-box .acc-body { line-height: 1.6; }
+
+   /* ---------- 11. ILUSTRACIÓN COCHE + FOOTER ---------- */
+   .car-closing {
+     padding: 20px 18px 54px;
+     text-align: center;
+   }
+   .car-closing svg {
+     width: 100%;
+     max-width: 260px;
+     height: auto;
+     margin: 0 auto;
+     display: block;
+   }
+
+   footer.olive-footer {
+     background: var(--olive-deep);
+     padding: 22px 18px;
+     color: #FAF7F0;
+     text-align: center;
+   }
+   .footer-inner {
+     max-width: 680px;
+     margin: 0 auto;
+     border: 1px solid rgba(250, 247, 240, 0.28);
+     padding: 46px 20px;
+   }
+   .footer-monogram {
+     font-family: 'Cormorant Garamond', Georgia, serif;
+     font-style: italic;
+     font-size: 2.7rem;
+     font-weight: 400;
+     letter-spacing: 0.06em;
+     margin-bottom: 10px;
+   }
+   .footer-date {
+     font-family: 'Montserrat', sans-serif;
+     font-size: 0.72rem;
+     letter-spacing: 0.28em;
+     text-transform: uppercase;
+     color: rgba(250, 247, 240, 0.85);
+   }
+   .footer-rule {
+     width: 34px;
+     height: 1px;
+     background: rgba(250, 247, 240, 0.35);
+     margin: 22px auto 18px;
+   }
+   .footer-sub {
+     font-family: 'Montserrat', sans-serif;
+     font-size: 0.62rem;
+     letter-spacing: 0.24em;
+     text-transform: uppercase;
+     color: rgba(250, 247, 240, 0.65);
+   }
+
+   @media (max-width: 560px) {
+     .rsvp-grid-2 { grid-template-columns: 1fr; }
+     .rsvp-box { padding: 34px 18px; }
+   }
+ </style>
 </head>
 <body>
 
-  <!-- SOBRE INTERACTIVO INICIAL -->
-  <div id="invite-overlay" role="button" tabindex="0" aria-label="Abrir invitación de boda">
-    <div class="envelope-card" id="open-envelope-btn">
-      <div class="envelope-flap"></div>
-      <div class="wax-seal">V&amp;A</div>
-      <div class="envelope-hint">
-        <p style="font-family:'Pinyon Script',cursive; font-size:2.2rem; color:#3B1E03;">Vanessa &amp; Alejandro</p>
-        <span>Toca el sello para abrir</span>
-      </div>
-    </div>
-  </div>
+ <!-- 1. PORTADA / HERO -->
+ <header class="hero">
+   <div class="hero-frame">
+     <span class="pill-badge">Nos casamos</span>
+     <h1 class="hero-names">
+       Vanessa
+       <span class="hero-amp">&amp;</span>
+       Alejandro
+     </h1>
+     <p class="hero-date">26 de junio de 2027</p>
 
-  <!-- BARRA DE NAVEGACIÓN -->
-  <nav class="topbar">
-    <ul>
-      <li><a href="#historia">Historia</a></li>
-      <li><a href="#lugar">Dónde y Cuándo</a></li>
-      <li><a href="#programa">Programa</a></li>
-      <li><a href="#alojamiento">Alojamiento</a></li>
-      <li><a href="#autobuses">Autobuses</a></li>
-      <li><a href="#faq">Dudas</a></li>
-      <li><a href="#rsvp">Confirmar</a></li>
-    </ul>
-  </nav>
+     <!-- Ilustración lineal de mesa imperial en verde oliva -->
+     <svg class="hero-illustration" viewBox="0 0 640 310" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+       <!-- Mesa diagonal en perspectiva -->
+       <path d="M20 265 L490 120 L635 165 L635 310 L20 310 Z" fill="#F4EDE0" stroke="#6D733E" stroke-width="1.3"/>
+       <path d="M20 265 L490 120" stroke="#6D733E" stroke-width="1.5"/>
+       <!-- Sillas curvadas estilo Thonet -->
+       <path d="M40 250 C40 195, 110 195, 110 242" stroke="#6D733E" stroke-width="2"/>
+       <path d="M52 248 C52 206, 98 206, 98 240" stroke="#6D733E" stroke-width="1.2"/>
+       <path d="M210 196 C210 142, 278 142, 278 186" stroke="#6D733E" stroke-width="2"/>
+       <path d="M222 194 C222 153, 266 153, 266 184" stroke="#6D733E" stroke-width="1.2"/>
+       <path d="M365 148 C365 98, 428 98, 428 138" stroke="#6D733E" stroke-width="2"/>
+       <path d="M376 146 C376 108, 417 108, 417 136" stroke="#6D733E" stroke-width="1.2"/>
+       <!-- Velas altas con halo cálido -->
+       <circle cx="205" cy="96" r="18" fill="#F3DC99" fill-opacity="0.55"/>
+       <path d="M205 88 C208 94, 208 99, 205 101 C202 99, 202 94, 205 88 Z" fill="#BF8414"/>
+       <rect x="202" y="102" width="6" height="68" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
+       <path d="M196 170 L214 170 L209 192 L201 192 Z" stroke="#6D733E" stroke-width="1.2" fill="#FBF7EF"/>
 
-  <!-- PORTADA / HERO -->
-  <header class="hero">
-    <!-- Rama de olivo SVG integrada -->
-    <svg class="hero-corner tl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M10 10 C60 55, 110 100, 175 165" stroke="#7C8149" stroke-width="2.2" stroke-linecap="round"/>
-      <ellipse cx="48" cy="30" rx="18" ry="7" transform="rotate(-25 48 30)" fill="#7C8149" fill-opacity="0.75"/>
-      <ellipse cx="32" cy="52" rx="18" ry="7" transform="rotate(65 32 52)" fill="#7C8149" fill-opacity="0.65"/>
-      <ellipse cx="86" cy="64" rx="20" ry="7.5" transform="rotate(-20 86 64)" fill="#7C8149" fill-opacity="0.8"/>
-      <ellipse cx="68" cy="88" rx="19" ry="7" transform="rotate(68 68 88)" fill="#7C8149" fill-opacity="0.7"/>
-      <ellipse cx="126" cy="102" rx="19" ry="7" transform="rotate(-18 126 102)" fill="#7C8149" fill-opacity="0.75"/>
-      <ellipse cx="108" cy="126" rx="18" ry="6.5" transform="rotate(65 108 126)" fill="#7C8149" fill-opacity="0.65"/>
-      <circle cx="94" cy="82" r="4.5" fill="#4D5228"/>
-      <circle cx="134" cy="120" r="4.5" fill="#4D5228"/>
-    </svg>
-    <svg class="hero-corner tr" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M10 10 C60 55, 110 100, 175 165" stroke="#7C8149" stroke-width="2.2" stroke-linecap="round"/>
-      <ellipse cx="48" cy="30" rx="18" ry="7" transform="rotate(-25 48 30)" fill="#7C8149" fill-opacity="0.75"/>
-      <ellipse cx="32" cy="52" rx="18" ry="7" transform="rotate(65 32 52)" fill="#7C8149" fill-opacity="0.65"/>
-      <ellipse cx="86" cy="64" rx="20" ry="7.5" transform="rotate(-20 86 64)" fill="#7C8149" fill-opacity="0.8"/>
-      <ellipse cx="68" cy="88" rx="19" ry="7" transform="rotate(68 68 88)" fill="#7C8149" fill-opacity="0.7"/>
-      <ellipse cx="126" cy="102" rx="19" ry="7" transform="rotate(-18 126 102)" fill="#7C8149" fill-opacity="0.75"/>
-      <ellipse cx="108" cy="126" rx="18" ry="6.5" transform="rotate(65 108 126)" fill="#7C8149" fill-opacity="0.65"/>
-      <circle cx="94" cy="82" r="4.5" fill="#4D5228"/>
-      <circle cx="134" cy="120" r="4.5" fill="#4D5228"/>
-    </svg>
+       <circle cx="448" cy="44" r="16" fill="#F3DC99" fill-opacity="0.55"/>
+       <path d="M448 37 C451 42, 451 47, 448 49 C445 47, 445 42, 448 37 Z" fill="#BF8414"/>
+       <rect x="445" y="50" width="6" height="58" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
+       <path d="M440 108 L456 108 L452 128 L444 128 Z" stroke="#6D733E" stroke-width="1.2" fill="#FBF7EF"/>
 
-    <div class="container">
-      <span class="hero-badge">¡Nos casamos!</span>
-      <h1>Vanessa &amp; Alejandro</h1>
-      <p class="hero-location">Girona, España</p>
-      <p class="hero-subtitle">Coco’s Wedding</p>
+       <!-- Centros de flores y ramas de olivo -->
+       <ellipse cx="135" cy="242" rx="22" ry="18" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.3"/>
+       <path d="M135 224 C120 190, 95 175, 82 162 M135 224 C135 182, 132 160, 128 145 M135 224 C155 188, 175 170, 190 158" stroke="#6D733E" stroke-width="1.3"/>
+       <circle cx="115" cy="182" r="7" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
+       <circle cx="145" cy="175" r="8" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
+       <circle cx="164" cy="192" r="6" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
 
-      <div class="hero-date-pill">
-        <span>Sábado</span>
-        <span>·</span>
-        <span>26 · Junio · 2027</span>
-        <span>·</span>
-        <span>16:30 h</span>
-      </div>
+       <ellipse cx="265" cy="202" rx="24" ry="20" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.3"/>
+       <path d="M265 182 C245 145, 222 132, 208 118 M265 182 C265 138, 268 115, 272 98 M265 182 C288 148, 308 132, 322 120" stroke="#6D733E" stroke-width="1.3"/>
+       <circle cx="242" cy="142" r="8" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
+       <circle cx="276" cy="134" r="9" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
+       <circle cx="296" cy="152" r="7" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
 
-      <!-- Cuenta atrás -->
-      <div class="countdown-grid" aria-label="Cuenta atrás para la boda">
-        <div class="cd-box"><span class="cd-num" id="cd-days">000</span><span class="cd-lbl">Días</span></div>
-        <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-lbl">Horas</span></div>
-        <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-lbl">Minutos</span></div>
-        <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-lbl">Segundos</span></div>
-      </div>
-    </div>
-  </header>
+       <ellipse cx="408" cy="156" rx="20" ry="17" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.3"/>
+       <path d="M408 139 C390 105, 372 90, 360 76 M408 139 C408 98, 412 78, 416 62 M408 139 C428 106, 446 92, 460 80" stroke="#6D733E" stroke-width="1.3"/>
+       <circle cx="388" cy="102" r="7" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
+       <circle cx="422" cy="96" r="8" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
 
-  <div class="divider-olive"><span>❦</span></div>
+       <!-- Platos, servilletas y copas -->
+       <ellipse cx="320" cy="272" rx="46" ry="20" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.3"/>
+       <ellipse cx="320" cy="272" rx="33" ry="13" stroke="#6D733E" stroke-width="0.9"/>
+       <rect x="306" y="264" width="28" height="16" transform="rotate(-12 320 272)" fill="#FBF7EF" stroke="#6D733E" stroke-width="1"/>
+       <path d="M320 267 L320 277 M315 272 L325 272" stroke="#6D733E" stroke-width="1"/>
 
-  <!-- NUESTRA HISTORIA -->
-  <section id="historia">
-    <div class="container">
-      <span class="eyebrow">Nuestra historia</span>
-      <h2 class="script-title">Donde empezó todo</h2>
-      <div class="story-card">
-        <p>Lo nuestro empezó entre risas y noches que siempre parecían hacerse cortas.</p>
-        <p>Sin darnos cuenta, la casualidad se convirtió en costumbre y la costumbre en hogar.</p>
-        <p>Hoy queremos celebrar lo más bonito que nos ha pasado: seguir eligiéndonos cada día.</p>
-        <p>Y no se nos ocurre nadie mejor que tú para compartir este momento.</p>
-      </div>
-    </div>
-  </section>
+       <ellipse cx="485" cy="220" rx="42" ry="18" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.3"/>
+       <ellipse cx="485" cy="220" rx="30" ry="12" stroke="#6D733E" stroke-width="0.9"/>
 
-  <!-- CEREMONIA Y CELEBRACIÓN -->
-  <section id="lugar">
-    <div class="container">
-      <span class="eyebrow">Cuándo y Dónde</span>
-      <h2 class="script-title">La Celebración</h2>
-      <p class="section-lead">Dos lugares muy especiales en Girona para acompañarnos desde el «sí, quiero» hasta el último baile.</p>
+       <!-- Copas de vino -->
+       <path d="M352 212 C352 225, 368 225, 368 212 L366 200 L354 200 Z" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.1"/>
+       <line x1="360" y1="223" x2="360" y2="239" stroke="#6D733E" stroke-width="1.1"/>
+       <ellipse cx="360" cy="239" rx="8" ry="2.5" stroke="#6D733E" stroke-width="1.1"/>
 
-      <div class="grid-2">
-        <!-- Ceremonia -->
-        <article class="card">
-          <div>
-            <span class="eyebrow" style="text-align:left;">Ceremonia Religiosa</span>
-            <h3>Parroquia de Santa Susanna del Mercadal</h3>
-            <span class="card-time">16:30 h</span>
-            <p>Plaça de Santa Susanna del Mercadal, Girona.</p>
-            <p style="font-size:0.98rem; color:var(--ink-muted);">Os recomendamos llegar unos 15 minutos antes para acomodaros con calma.</p>
-          </div>
-          <a class="btn" href="https://maps.app.goo.gl/d5tUTo4XrvGRbxLY9?g_st=ic" target="_blank" rel="noopener">Ver en Google Maps</a>
-        </article>
+       <path d="M512 166 C512 178, 526 178, 526 166 L524 155 L514 155 Z" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.1"/>
+       <line x1="519" y1="176" x2="519" y2="190" stroke="#6D733E" stroke-width="1.1"/>
+       <ellipse cx="519" cy="190" rx="7" ry="2.2" stroke="#6D733E" stroke-width="1.1"/>
+     </svg>
+   </div>
+ </header>
 
-        <!-- Banquete -->
-        <article class="card">
-          <div>
-            <span class="eyebrow" style="text-align:left;">Aperitivo, Banquete y Fiesta</span>
-            <h3>Mas Vidal</h3>
-            <span class="card-time">A partir de las 18:15 h</span>
-            <p>Vilademuls, Girona.</p>
-            <p style="font-size:0.98rem; color:var(--ink-muted);">Un entorno mediterráneo rodeado de naturaleza donde brindaremos y celebraremos juntos.</p>
-          </div>
-          <a class="btn" href="https://maps.app.goo.gl/q4HKQosx2r53ATrVA?g_st=ic" target="_blank" rel="noopener">Ver en Google Maps</a>
-        </article>
-      </div>
-    </div>
-  </section>
+ <!-- 2. CUENTA ATRÁS -->
+ <section class="countdown-band" aria-label="Cuenta atrás">
+   <span class="kicker">Empieza la cuenta atrás</span>
+   <div class="cd-row">
+     <div class="cd-cell"><span class="cd-val" id="cd-days">000</span><span class="cd-unit">Días</span></div>
+     <div class="cd-cell"><span class="cd-val" id="cd-hours">00</span><span class="cd-unit">Horas</span></div>
+     <div class="cd-cell"><span class="cd-val" id="cd-mins">00</span><span class="cd-unit">Minutos</span></div>
+     <div class="cd-cell"><span class="cd-val" id="cd-secs">00</span><span class="cd-unit">Segundos</span></div>
+   </div>
+ </section>
 
-  <!-- PROGRAMA / TIMELINE -->
-  <section id="programa">
-    <div class="container">
-      <span class="eyebrow">Paso a paso</span>
-      <h2 class="script-title">El Programa del Día</h2>
-      <p class="section-lead">Para que no te pierdas ni un solo brindis.</p>
+ <!-- 3. NUESTRA HISTORIA -->
+ <section class="story-section" id="historia">
+   <div class="container">
+     <span class="kicker">Nuestra historia</span>
+     <h2 class="section-title">Donde empezó todo</h2>
+     <div class="tiny-rule"></div>
 
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-head">
-            <span class="tl-hour">16:30</span>
-            <span class="tl-title">Ceremonia</span>
-          </div>
-          <p class="tl-note">El momento en el que todo comienza en la Parroquia de Santa Susanna del Mercadal, rodeados de quienes más queremos.</p>
-        </div>
+     <div class="story-body">
+       <p>Lo nuestro empezó entre risas y noches que siempre parecían hacerse cortas.</p>
+       <p>Sin darnos cuenta, la casualidad se convirtió en costumbre y la costumbre en hogar.</p>
+       <p>Hoy queremos celebrar lo más bonito que nos ha pasado, seguir eligiéndonos cada día.</p>
+       <p>Y no se nos ocurre nadie mejor que tú para compartir este momento.</p>
+     </div>
 
-        <div class="tl-item">
-          <div class="tl-head">
-            <span class="tl-hour">18:15</span>
-            <span class="tl-title">Recepción y Aperitivo</span>
-          </div>
-          <p class="tl-note">Llegada a Mas Vidal. Un brindis de bienvenida, abrazos y la mejor compañía bajo los olivos.</p>
-        </div>
+     <!-- Ilustración lineal de músicos bajo guirnalda de luces -->
+     <div class="illustration-band">
+       <svg viewBox="0 0 680 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+         <!-- Guirnalda de luces -->
+         <path d="M40 35 Q190 78, 340 48 Q490 78, 640 35" stroke="#6D733E" stroke-width="1.1"/>
+         <circle cx="115" cy="54" r="3.5" fill="#F3DC99" stroke="#6D733E" stroke-width="0.9"/>
+         <circle cx="190" cy="63" r="3.5" fill="#F3DC99" stroke="#6D733E" stroke-width="0.9"/>
+         <circle cx="265" cy="56" r="3.5" fill="#F3DC99" stroke="#6D733E" stroke-width="0.9"/>
+         <circle cx="415" cy="56" r="3.5" fill="#F3DC99" stroke="#6D733E" stroke-width="0.9"/>
+         <circle cx="490" cy="63" r="3.5" fill="#F3DC99" stroke="#6D733E" stroke-width="0.9"/>
+         <circle cx="565" cy="54" r="3.5" fill="#F3DC99" stroke="#6D733E" stroke-width="0.9"/>
+         <!-- Olivos laterales -->
+         <path d="M45 165 L45 75 M45 125 L22 100 M45 110 L68 88 M45 95 L28 76" stroke="#6D733E" stroke-width="1.3"/>
+         <path d="M635 165 L635 75 M635 125 L612 100 M635 110 L658 88 M635 95 L618 76" stroke="#6D733E" stroke-width="1.3"/>
+         <!-- Siluetas lineales cuarteto musical + arpa -->
+         <circle cx="155" cy="104" r="6" stroke="#6D733E" stroke-width="1.2"/>
+         <path d="M145 165 L148 114 L164 114 L166 165" stroke="#6D733E" stroke-width="1.2"/>
+         <path d="M162 118 L184 110" stroke="#6D733E" stroke-width="1.3"/>
 
-        <div class="tl-item">
-          <div class="tl-head">
-            <span class="tl-hour">20:30</span>
-            <span class="tl-title">Banquete</span>
-          </div>
-          <p class="tl-note">Sabores, risas y conversaciones bajo las luces que quedarán para siempre en el recuerdo.</p>
-        </div>
+         <circle cx="235" cy="106" r="6" stroke="#6D733E" stroke-width="1.2"/>
+         <path d="M222 165 L228 116 L242 116 L250 165" stroke="#6D733E" stroke-width="1.2"/>
 
-        <div class="tl-item">
-          <div class="tl-head">
-            <span class="tl-hour">23:00</span>
-            <span class="tl-title">¡A bailar!</span>
-          </div>
-          <p class="tl-note">La música nos lleva y la pista de baile nos espera hasta que el cuerpo aguante.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+         <circle cx="310" cy="104" r="6" stroke="#6D733E" stroke-width="1.2"/>
+         <path d="M300 165 L303 114 L318 114 L320 165" stroke="#6D733E" stroke-width="1.2"/>
+         <ellipse cx="322" cy="142" rx="8" ry="15" stroke="#6D733E" stroke-width="1.2"/>
 
-  <!-- ALOJAMIENTO (IDÉNTICO A LA IMAGEN PROPORCIONADA) -->
-  <section id="alojamiento">
-    <div class="container">
-      <h2 class="script-title">Alojamiento</h2>
-      <p class="section-lead">Hemos seleccionado dos hoteles en Girona con tarifas especiales para nuestros invitados.</p>
+         <!-- Arpa -->
+         <path d="M362 165 L362 92 C376 92, 388 106, 396 112 L380 165 Z" stroke="#6D733E" stroke-width="1.3"/>
+         <line x1="368" y1="98" x2="368" y2="165" stroke="#6D733E" stroke-width="0.7"/>
+         <line x1="374" y1="102" x2="374" y2="165" stroke="#6D733E" stroke-width="0.7"/>
+         <line x1="380" y1="106" x2="380" y2="165" stroke="#6D733E" stroke-width="0.7"/>
 
-      <div class="grid-2">
-        <!-- Hotel 1: DoubleTree by Hilton Girona -->
-        <article class="card">
-          <div>
-            <h3>DoubleTree by Hilton Girona</h3>
-            <div class="hotel-discount">12%</div>
-            <p class="hotel-sub">de descuento sobre la mejor tarifa disponible</p>
+         <circle cx="465" cy="104" r="6" stroke="#6D733E" stroke-width="1.2"/>
+         <path d="M455 165 L458 114 L473 114 L475 165" stroke="#6D733E" stroke-width="1.2"/>
 
-            <ul class="hotel-list">
-              <li>Código: <strong>COCOSWEDDING27HILTON</strong></li>
-              <li><a href="tel:+34972414600">+34 972 41 46 00</a></li>
-              <li><a href="mailto:info.dtgirona@urh-hoteliers.com?subject=Reserva%20Boda%20-%20COCOSWEDDING27HILTON">info.dtgirona@urh-hoteliers.com</a></li>
-            </ul>
+         <circle cx="535" cy="106" r="6" stroke="#6D733E" stroke-width="1.2"/>
+         <path d="M522 165 L528 116 L542 116 L550 165" stroke="#6D733E" stroke-width="1.2"/>
 
-            <div class="hotel-note-box">
-              Para aplicar el descuento, reservad directamente con el hotel por teléfono o email. El código no funciona en su web.
-            </div>
-          </div>
-          <a class="btn" href="mailto:info.dtgirona@urh-hoteliers.com?subject=Reserva%20Boda%20-%20COCOSWEDDING27HILTON&body=Hola%2C%20nos%20gustar%C3%ADa%20reservar%20habitaci%C3%B3n%20con%20el%20c%C3%B3digo%20COCOSWEDDING27HILTON%20para%20la%20boda%20de%20Vanessa%20y%20Alejandro%20(26%20de%20junio%20de%202027).">Escribir al hotel</a>
-        </article>
+         <line x1="15" y1="165" x2="665" y2="165" stroke="#6D733E" stroke-width="1.1"/>
+       </svg>
+     </div>
+   </div>
+ </section>
 
-        <!-- Hotel 2: Best Western Premier CMC Girona -->
-        <article class="card">
-          <div>
-            <h3>Best Western Premier CMC Girona</h3>
-            <div class="hotel-discount">20%</div>
-            <p class="hotel-sub">de descuento sobre la tarifa estándar, con desayuno</p>
+ <!-- SEPARADOR CORAZÓN OLIVA -->
+ <div class="heart-divider" aria-hidden="true">
+   <svg viewBox="0 0 440 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <path d="M10 22 C85 10, 145 28, 196 18" stroke="#6D733E" stroke-width="1.6" stroke-linecap="round"/>
+     <path d="M244 18 C295 28, 355 10, 430 22" stroke="#6D733E" stroke-width="1.6" stroke-linecap="round"/>
+     <path d="M220 31 C220 31, 203 20, 203 11 C203 6, 207 3, 212 3 C216 3, 219 6, 220 9 C221 6, 224 3, 228 3 C233 3, 237 6, 237 11 C237 20, 220 31, 220 31 Z" stroke="#6D733E" stroke-width="2" fill="#FBF7EF"/>
+   </svg>
+ </div>
 
-            <ul class="hotel-list">
-              <li>Habitación Superior: +10 €/noche · Triple: +40 €/noche</li>
-              <li>Parking privado: 18 €/noche</li>
-              <li>Código: <strong>COCOS WEDDING – Alejandro &amp; Vanessa</strong></li>
-              <li><a href="tel:+34972400500">+34 972 400 500</a></li>
-              <li><a href="mailto:info@hotelcmcgirona.com?subject=Reserva%20COCOS%20WEDDING%20-%20Alejandro%20%26%20Vanessa">info@hotelcmcgirona.com</a></li>
-            </ul>
+ <!-- 4. CUÁNDO Y DÓNDE (FONDO RAYAS SUAVES) -->
+ <section class="striped-band" id="lugar">
+   <div class="container">
+     <h2 class="section-title" style="margin-bottom:34px;">Cuándo y dónde</h2>
 
-            <div class="hotel-note-box">
-              Para aplicar el descuento, reservad directamente con el hotel por teléfono o email.
-            </div>
-          </div>
-          <a class="btn" href="mailto:info@hotelcmcgirona.com?subject=Reserva%20COCOS%20WEDDING%20-%20Alejandro%20%26%20Vanessa&body=Hola%2C%20nos%20gustar%C3%ADa%20reservar%20habitaci%C3%B3n%20con%20el%20c%C3%B3digo%20COCOS%20WEDDING%20%E2%80%93%20Alejandro%20%26%20Vanessa%20para%20el%20fin%20de%20semana%20del%2026%20de%20junio%20de%202027.">Escribir al hotel</a>
-        </article>
-      </div>
+     <!-- Ceremonia -->
+     <div class="venue-block">
+       <span class="kicker">Ceremonia</span>
+       <p class="venue-time">16:30 h</p>
+       <h3 class="venue-name">Parroquia de Santa Susanna del Mercadal</h3>
+       <p class="venue-sub">Plaça de Santa Susanna del Mercadal · Girona</p>
+       <a class="map-link" href="https://maps.app.goo.gl/d5tUTo4XrvGRbxLY9?g_st=ic" target="_blank" rel="noopener">Cómo llegar</a>
+     </div>
 
-      <p class="hotels-footer-note">Os recomendamos reservar con antelación: las tarifas dependen de la disponibilidad.</p>
-    </div>
-  </section>
+     <div class="venue-dot"></div>
 
-  <!-- AUTOBUSES (PRÓXIMAMENTE) -->
-  <section id="autobuses">
-    <div class="container">
-      <span class="eyebrow">Desplazamientos</span>
-      <h2 class="script-title">Autobuses</h2>
+     <!-- Banquete -->
+     <div class="venue-block">
+       <span class="kicker">Banquete</span>
+       <p class="venue-time">18:15 h</p>
+       <h3 class="venue-name">Mas Vidal</h3>
+       <p class="venue-sub">Vilademuls · Girona</p>
+       <a class="map-link" href="https://maps.app.goo.gl/q4HKQosx2r53ATrVA?g_st=ic" target="_blank" rel="noopener">Cómo llegar</a>
+     </div>
+   </div>
+ </section>
 
-      <div class="bus-pending">
-        <span class="badge-soon">Próximamente</span>
-        <p style="font-size:1.15rem; margin-bottom:10px;">Estamos organizando el servicio de autobuses para que podáis despreocuparos del coche durante toda la celebración.</p>
-        <p style="color:var(--ink-muted); font-size:1rem;">Publicaremos aquí los puntos de recogida y horarios exactos de ida y vuelta. Mientras tanto, indícanos en el formulario de asistencia si necesitarás plaza.</p>
-      </div>
-    </div>
-  </section>
+ <!-- SEPARADOR CORAZÓN OLIVA -->
+ <div class="heart-divider" aria-hidden="true">
+   <svg viewBox="0 0 440 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <path d="M10 22 C85 10, 145 28, 196 18" stroke="#6D733E" stroke-width="1.6" stroke-linecap="round"/>
+     <path d="M244 18 C295 28, 355 10, 430 22" stroke="#6D733E" stroke-width="1.6" stroke-linecap="round"/>
+     <path d="M220 31 C220 31, 203 20, 203 11 C203 6, 207 3, 212 3 C216 3, 219 6, 220 9 C221 6, 224 3, 228 3 C233 3, 237 6, 237 11 C237 20, 220 31, 220 31 Z" stroke="#6D733E" stroke-width="2" fill="#FBF7EF"/>
+   </svg>
+ </div>
 
-  <!-- DETALLE / REGALO -->
-  <section id="regalo">
-    <div class="container">
-      <span class="eyebrow">Un detalle</span>
-      <h2 class="script-title">Nuestra Luna de Miel</h2>
+ <!-- 5. EL GRAN DÍA (CRONOGRAMA) -->
+ <section class="timeline-section" id="programa">
+   <div class="container">
+     <h2 class="section-title">El gran día</h2>
 
-      <div class="gift-box">
-        <p>Vuestra presencia es lo que de verdad nos importa y el mejor regalo que podemos recibir. Si además queréis tener un detalle con nosotros para ayudarnos con nuestra luna de miel, os dejamos por aquí nuestro número de cuenta:</p>
+     <!-- Ilustración lineal de invitados brindando en mesas -->
+     <div class="illustration-band" style="margin-top:24px;">
+       <svg viewBox="0 0 680 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+         <path d="M45 30 Q200 68, 340 42 Q480 68, 635 30" stroke="#6D733E" stroke-width="1.1"/>
+         <circle cx="130" cy="48" r="3.5" fill="#F3DC99" stroke="#6D733E" stroke-width="0.9"/>
+         <circle cx="220" cy="54" r="3.5" fill="#F3DC99" stroke="#6D733E" stroke-width="0.9"/>
+         <circle cx="460" cy="54" r="3.5" fill="#F3DC99" stroke="#6D733E" stroke-width="0.9"/>
+         <circle cx="550" cy="48" r="3.5" fill="#F3DC99" stroke="#6D733E" stroke-width="0.9"/>
+         <path d="M42 150 L42 65 M42 115 L20 92 M42 100 L64 78" stroke="#6D733E" stroke-width="1.3"/>
+         <path d="M638 150 L638 65 M638 115 L616 92 M638 100 L660 78" stroke="#6D733E" stroke-width="1.3"/>
+         <!-- Tres mesas redondas con invitados -->
+         <rect x="95" y="116" width="120" height="34" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
+         <circle cx="115" cy="96" r="5.5" stroke="#6D733E" stroke-width="1.1"/>
+         <circle cx="155" cy="94" r="5.5" stroke="#6D733E" stroke-width="1.1"/>
+         <circle cx="195" cy="96" r="5.5" stroke="#6D733E" stroke-width="1.1"/>
 
-        <div class="iban-row">
-          <span id="iban-text">ES00 0000 0000 0000 0000 0000</span>
-          <button type="button" class="btn btn-outline" id="copy-iban-btn" style="padding:8px 14px; font-size:0.78rem;">Copiar IBAN</button>
-        </div>
-        <p style="font-size:0.95rem; color:var(--ink-muted);">Titulares: Vanessa Fernández &amp; Alejandro Lorenzini</p>
-      </div>
-    </div>
-  </section>
+         <rect x="280" y="116" width="120" height="34" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
+         <circle cx="300" cy="96" r="5.5" stroke="#6D733E" stroke-width="1.1"/>
+         <circle cx="340" cy="94" r="5.5" stroke="#6D733E" stroke-width="1.1"/>
+         <circle cx="380" cy="96" r="5.5" stroke="#6D733E" stroke-width="1.1"/>
 
-  <!-- PREGUNTAS FRECUENTES -->
-  <section id="faq">
-    <div class="container">
-      <span class="eyebrow">Información útil</span>
-      <h2 class="script-title">Preguntas Frecuentes</h2>
+         <rect x="465" y="116" width="120" height="34" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
+         <circle cx="485" cy="96" r="5.5" stroke="#6D733E" stroke-width="1.1"/>
+         <circle cx="525" cy="94" r="5.5" stroke="#6D733E" stroke-width="1.1"/>
+         <circle cx="565" cy="96" r="5.5" stroke="#6D733E" stroke-width="1.1"/>
+         <line x1="20" y1="150" x2="660" y2="150" stroke="#6D733E" stroke-width="1.1"/>
+       </svg>
+     </div>
 
-      <div class="faq-wrap">
-        <details class="faq-item">
-          <summary>¿Hay código de vestimenta?</summary>
-          <p>Etiqueta formal / cóctel elegante. Gran parte de la recepción y el aperitivo en Mas Vidal son al aire libre y en jardín, así que recomendamos calzado cómodo (tacón ancho o cuñas).</p>
-        </details>
+     <div class="tl-list">
+       <div class="tl-step">
+         <span class="tl-hour">16:30</span>
+         <h3 class="tl-name">Ceremonia</h3>
+         <p class="tl-desc">El momento en el que todo comienza en la Parroquia de Santa Susanna del Mercadal, rodeados de quienes más queremos.</p>
+       </div>
 
-        <details class="faq-item">
-          <summary>¿Habrá menú especial para alergias o intolerancias?</summary>
-          <p>Sí, por supuesto. Indícanos cualquier alergia, intolerancia o preferencia alimentaria (vegano, vegetariano, sin gluten) al confirmar tu asistencia y lo preparamos todo.</p>
-        </details>
+       <div class="tl-vline"></div>
 
-        <details class="faq-item">
-          <summary>¿Dónde puedo aparcar?</summary>
-          <p>Mas Vidal cuenta con zona de aparcamiento gratuita para invitados junto a la entrada principal. Para la ceremonia en el centro de Girona recomendamos los parkings públicos cercanos a Plaça Independència o Mercadal.</p>
-        </details>
+       <div class="tl-step">
+         <span class="tl-hour">18:15</span>
+         <h3 class="tl-name">Recepción</h3>
+         <p class="tl-desc">Un brindis, un abrazo y la mejor compañía en Mas Vidal para celebrar juntos.</p>
+       </div>
 
-        <details class="faq-item">
-          <summary>¿Pueden ir niños?</summary>
-          <p>Nos encantaría que disfrutéis de una velada pensada para adultos. Si necesitáis organizar algo especial para los peques, escribidnos y lo vemos juntos.</p>
-        </details>
-      </div>
-    </div>
-  </section>
+       <div class="tl-vline"></div>
 
-  <!-- CONFIRMACIÓN DE ASISTENCIA (RSVP) -->
-  <section id="rsvp">
-    <div class="container">
-      <span class="eyebrow">¿Nos acompañas?</span>
-      <h2 class="script-title">Confirma tu Asistencia</h2>
-      <p class="section-lead">Por favor, confírmanos antes del 1 de mayo de 2027 para poder organizarlo todo con mimo.</p>
+       <div class="tl-step">
+         <span class="tl-hour">20:30</span>
+         <h3 class="tl-name">Banquete</h3>
+         <p class="tl-desc">Sabores, risas y conversaciones que quedarán en el recuerdo.</p>
+       </div>
 
-      <div class="rsvp-card">
-        <form id="rsvp-form">
-          <div class="form-group">
-            <label for="guest-name">Nombre y apellidos *</label>
-            <input type="text" id="guest-name" required placeholder="Ej. Laura García" />
-          </div>
+       <div class="tl-vline"></div>
 
-          <div class="grid-2" style="gap:16px;">
-            <div class="form-group">
-              <label for="guest-attend">¿Asistirás? *</label>
-              <select id="guest-attend" required>
-                <option value="Sí, allí estaré">¡Sí, allí estaré!</option>
-                <option value="No podré asistir">Me da mucha pena, pero no podré ir</option>
-              </select>
-            </div>
+       <div class="tl-step">
+         <span class="tl-hour">22:30</span>
+         <h3 class="tl-name">A bailar</h3>
+         <p class="tl-desc">La música nos lleva y la pista de baile nos espera.</p>
+       </div>
+     </div>
 
-            <div class="form-group">
-              <label for="guest-bus">¿Utilizarás el autobús?</label>
-              <select id="guest-bus">
-                <option value="Sí, desde Girona">Sí, salida desde Girona</option>
-                <option value="Sí, desde Barcelona">Sí, salida desde Barcelona</option>
-                <option value="No, iré por mi cuenta">No, iré en coche propio</option>
-              </select>
-            </div>
-          </div>
+     <!-- Ilustración lineal de baile nupcial -->
+     <div class="illustration-band">
+       <svg viewBox="0 0 680 175" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+         <path d="M45 30 Q200 68, 340 42 Q480 68, 635 30" stroke="#6D733E" stroke-width="1.1"/>
+         <circle cx="140" cy="50" r="3.5" fill="#F3DC99" stroke="#6D733E" stroke-width="0.9"/>
+         <circle cx="240" cy="54" r="3.5" fill="#F3DC99" stroke="#6D733E" stroke-width="0.9"/>
+         <circle cx="440" cy="54" r="3.5" fill="#F3DC99" stroke="#6D733E" stroke-width="0.9"/>
+         <circle cx="540" cy="50" r="3.5" fill="#F3DC99" stroke="#6D733E" stroke-width="0.9"/>
+         <path d="M42 158 L42 65 M42 118 L20 95 M42 102 L64 80" stroke="#6D733E" stroke-width="1.3"/>
+         <path d="M638 158 L638 65 M638 118 L616 95 M638 102 L660 80" stroke="#6D733E" stroke-width="1.3"/>
+         <!-- Novios bailando en el centro -->
+         <circle cx="322" cy="96" r="6" stroke="#6D733E" stroke-width="1.2"/>
+         <path d="M322 103 C308 122, 290 144, 278 158 L334 158 L328 105 Z" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
+         <circle cx="354" cy="92" r="6" stroke="#6D733E" stroke-width="1.2"/>
+         <path d="M346 158 L348 102 L362 102 L365 158" stroke="#6D733E" stroke-width="1.2"/>
+         <path d="M328 108 L348 106" stroke="#6D733E" stroke-width="1.2"/>
+         <!-- Invitados bailando a los lados -->
+         <circle cx="145" cy="98" r="5.5" stroke="#6D733E" stroke-width="1.1"/>
+         <path d="M138 158 L140 107 L152 107 L154 158" stroke="#6D733E" stroke-width="1.1"/>
+         <circle cx="182" cy="100" r="5.5" stroke="#6D733E" stroke-width="1.1"/>
+         <path d="M172 158 L177 109 L188 109 L194 158" stroke="#6D733E" stroke-width="1.1"/>
 
-          <div class="form-group">
-            <label for="guest-allergies">Alergias, intolerancias o menú especial</label>
-            <input type="text" id="guest-allergies" placeholder="Ninguna / Sin gluten / Vegetariano..." />
-          </div>
+         <circle cx="495" cy="98" r="5.5" stroke="#6D733E" stroke-width="1.1"/>
+         <path d="M488 158 L490 107 L502 107 L504 158" stroke="#6D733E" stroke-width="1.1"/>
+         <circle cx="534" cy="100" r="5.5" stroke="#6D733E" stroke-width="1.1"/>
+         <path d="M524 158 L529 109 L540 109 L546 158" stroke="#6D733E" stroke-width="1.1"/>
+         <line x1="20" y1="158" x2="660" y2="158" stroke="#6D733E" stroke-width="1.1"/>
+       </svg>
+     </div>
+   </div>
+ </section>
 
-          <div class="form-group">
-            <label for="guest-song">Una canción que no puede faltar en la fiesta</label>
-            <input type="text" id="guest-song" placeholder="Artista y título..." />
-          </div>
+ <!-- 6. CONFIRMACIÓN DE ASISTENCIA (CAJA AMARILLO LIMÓN SUAVE CON BORDE OLIVA) -->
+ <section class="rsvp-section" id="rsvp">
+   <div class="rsvp-box">
+     <span class="kicker">Confirmación de asistencia</span>
+     <h2 class="section-title" style="margin-bottom:14px;">Nos hará ilusión contar contigo</h2>
+     <p class="lead-text" style="margin-bottom:28px;">Déjanos tus datos y todo lo que necesitemos saber para que ese día sea perfecto.</p>
 
-          <div class="form-group">
-            <label for="guest-msg">Mensaje para los novios</label>
-            <textarea id="guest-msg" rows="3" placeholder="¡Qué ganas de celebrarlo juntos!"></textarea>
-          </div>
+     <form id="rsvp-form">
+       <div class="rsvp-grid-2">
+         <div>
+           <label class="field-label" for="rsvp-name">Nombre</label>
+           <input class="field-input" type="text" id="rsvp-name" required placeholder="Tu nombre" />
+         </div>
+         <div>
+           <label class="field-label" for="rsvp-surname">Apellidos</label>
+           <input class="field-input" type="text" id="rsvp-surname" required placeholder="Tus apellidos" />
+         </div>
+       </div>
 
-          <button type="submit" class="btn" style="width:100%;">Enviar confirmación</button>
-        </form>
+       <label class="field-label">¿Podrás acompañarnos?</label>
+       <div class="rsvp-grid-2">
+         <button type="button" class="choice-btn active" data-attend="Sí, allí estaré">Sí, allí estaré</button>
+         <button type="button" class="choice-btn" data-attend="No podré ir">No podré ir</button>
+       </div>
 
-        <div id="rsvp-feedback"></div>
-      </div>
-    </div>
-  </section>
+       <div class="rsvp-grid-2">
+         <div>
+           <label class="field-label" for="rsvp-phone">Teléfono</label>
+           <input class="field-input" type="tel" id="rsvp-phone" placeholder="Opcional" />
+         </div>
+         <div>
+           <label class="field-label" for="rsvp-email">Email</label>
+           <input class="field-input" type="email" id="rsvp-email" placeholder="Opcional" />
+         </div>
+       </div>
 
-  <!-- PIE DE PÁGINA -->
-  <footer>
-    <div class="container">
-      <p class="script-title">Vanessa &amp; Alejandro</p>
-      <p>26 de Junio de 2027 · Girona, España</p>
-      <p style="font-size:0.9rem; margin-top:8px;">Coco’s Wedding</p>
-    </div>
-  </footer>
+       <div class="toggle-row" id="toggle-companion" role="switch" aria-checked="false" tabindex="0">
+         <span>Vengo acompañado/a</span>
+         <div class="switch-pill"></div>
+       </div>
 
-  <script>
-    // 1. Apertura del sobre interactivo
-    const overlay = document.getElementById('invite-overlay');
-    function openEnvelope() {
-      overlay.classList.add('opening');
-      setTimeout(() => overlay.classList.add('opened'), 450);
-    }
-    overlay.addEventListener('click', openEnvelope);
-    overlay.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') openEnvelope();
-    });
+       <div class="toggle-row" id="toggle-kids" role="switch" aria-checked="false" tabindex="0" style="margin-bottom:20px;">
+         <span>Vengo con niños</span>
+         <div class="switch-pill"></div>
+       </div>
 
-    // 2. Cuenta atrás hasta el 26 de junio de 2027 a las 16:30
-    const weddingDate = new Date('2027-06-26T16:30:00+02:00').getTime();
-    function updateCountdown() {
-      const now = Date.now();
-      const diff = Math.max(0, weddingDate - now);
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
+       <label class="field-label">Alergias o intolerancias</label>
+       <div class="chips-wrap" id="allergy-chips">
+         <button type="button" class="chip-btn" data-val="Gluten">Gluten</button>
+         <button type="button" class="chip-btn" data-val="Lactosa">Lactosa</button>
+         <button type="button" class="chip-btn" data-val="Frutos secos">Frutos secos</button>
+         <button type="button" class="chip-btn" data-val="Marisco">Marisco</button>
+         <button type="button" class="chip-btn" data-val="Vegano">Vegano</button>
+         <button type="button" class="chip-btn" data-val="Vegetariano">Vegetariano</button>
+       </div>
 
-      document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
-      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+       <div style="margin-bottom:14px;">
+         <label class="field-label" for="rsvp-notes">Otra indicación (o si necesitas autobús)</label>
+         <input class="field-input" type="text" id="rsvp-notes" placeholder="Cuéntanos lo que necesites" />
+       </div>
 
-    // 3. Copiar IBAN al portapapeles
-    const copyBtn = document.getElementById('copy-iban-btn');
-    copyBtn.addEventListener('click', () => {
-      const iban = document.getElementById('iban-text').textContent.trim();
-      navigator.clipboard.writeText(iban).then(() => {
-        copyBtn.textContent = '¡Copiado!';
-        setTimeout(() => { copyBtn.textContent = 'Copiar IBAN'; }, 2200);
-      });
-    });
+       <button type="submit" class="submit-olive">Confirmar asistencia</button>
+     </form>
 
-    // 4. Envío del formulario RSVP (preparado para conectar con Formspree / Google Sheets o WhatsApp)
-    const rsvpForm = document.getElementById('rsvp-form');
-    const feedback = document.getElementById('rsvp-feedback');
+     <div id="rsvp-ok"></div>
+   </div>
+ </section>
 
-    rsvpForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('guest-name').value.trim();
-      const attend = document.getElementById('guest-attend').value;
-      const bus = document.getElementById('guest-bus').value;
-      const allergies = document.getElementById('guest-allergies').value.trim() || 'Ninguna';
-      const song = document.getElementById('guest
+ <!-- 7. ALOJAMIENTO (LLAVE VINTAGE + CARRUSEL DE HOTELES DE GIRONA) -->
+ <section class="info-section" id="alojamiento">
+   <div class="container">
+     <!-- Icono lineal de llave antigua con borla en oliva -->
+     <svg class="key-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+       <circle cx="52" cy="22" r="8" stroke="#6D733E" stroke-width="1.4"/>
+       <line x1="45" y1="26" x2="16" y2="42" stroke="#6D733E" stroke-width="1.5"/>
+       <path d="M18 41 L21 48 L26 45 L24 39" stroke="#6D733E" stroke-width="1.4"/>
+       <!-- Etiqueta N2 -->
+       <rect x="44" y="34" width="16" height="28" rx="7" transform="rotate(-8 52 48)" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.3"/>
+       <text x="46" y="51" fill="#6D733E" font-family="Cormorant Garamond, serif" font-style="italic" font-size="11">N2</text>
+       <!-- Borla -->
+       <path d="M44 30 C38 38, 34 48, 30 58 L42 60 C41 48, 42 38, 44 30 Z" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.2"/>
+     </svg>
+
+     <span class="kicker">Alojamiento</span>
+     <h2 class="section-title" style="margin-bottom:14px;">Dónde dormir</h2>
+     <p class="lead-text">Hemos seleccionado dos hoteles en Girona con tarifas especiales para nuestros invitados.</p>
+
+     <div class="framed-card">
+       <!-- Slide 1: DoubleTree by Hilton Girona -->
+       <div class="hotel-slide active" data-hotel="0">
+         <h3 class="hotel-title">DoubleTree by Hilton Girona</h3>
+         <div class="hotel-discount-tag">12% de descuento</div>
+         <p class="hotel-meta">Sobre la mejor tarifa disponible</p>
+         <a class="hotel-phone" href="tel:+34972414600">+34 972 41 46 00</a>
+         <p class="hotel-note">Para aplicar el descuento, reservad directamente con el hotel por teléfono o email (info.dtgirona@urh-hoteliers.com). El código no funciona en su web.</p>
+         <div class="hotel-code-pill">Código: <strong>COCOSWEDDING27HILTON</strong></div>
+         <a class="pill-outline-btn" href="mailto:info.dtgirona@urh-hoteliers.com?subject=Reserva%20Boda%20-%20COCOSWEDDING27HILTON">Reservar</a>
+       </div>
+
+       <!-- Slide 2: Best Western Premier CMC Girona -->
+       <div class="hotel-slide" data-hotel="1">
+         <h3 class="hotel-title">Best Western Premier CMC Girona</h3>
+         <div class="hotel-discount-tag">20% de descuento</div>
+         <p class="hotel-meta">Sobre tarifa estándar con desayuno · Sup. +10 € · Triple +40 € · Parking 18 €</p>
+         <a class="hotel-phone" href="tel:+34972400500">+34 972 400 500</a>
+         <p class="hotel-note">Para aplicar el descuento, reservad directamente con el hotel por teléfono o email (info@hotelcmcgirona.com).</p>
+         <div class="hotel-code-pill">Código: <strong>COCOS WEDDING – Alejandro &amp; Vanessa</strong></div>
+         <a class="pill-outline-btn" href="mailto:info@hotelcmcgirona.com?subject=Reserva%20COCOS%20WEDDING%20-%20Alejandro%20%26%20Vanessa">Reservar</a>
+       </div>
+     </div>
+
+     <div class="carousel-nav">
+       <button type="button" class="arrow-circle" id="hotel-prev" aria-label="Hotel anterior">‹</button>
+       <div class="dots">
+         <span class="dot active" id="dot-0"></span>
+         <span class="dot" id="dot-1"></span>
+       </div>
+       <button type="button" class="arrow-circle" id="hotel-next" aria-label="Siguiente hotel">›</button>
+     </div>
+   </div>
+ </section>
+
+ <!-- 8. TRANSPORTE / AUTOBUSES -->
+ <section class="info-section" id="autobuses" style="padding-top:24px;">
+   <div class="container">
+     <span class="kicker">Transporte</span>
+     <h2 class="section-title">Autobuses</h2>
+     <div class="tiny-rule"></div>
+     <p class="lead-text">Hemos organizado un servicio de autobuses para que podáis despreocuparos del coche.</p>
+
+     <div class="framed-card">
+       <h3 class="hotel-title" style="margin-bottom:18px;">Horarios y paradas</h3>
+       <div class="bus-row">
+         <span class="bus-lbl">Estado</span>
+         <span class="bus-val"><strong>Próximamente</strong></span>
+       </div>
+       <div class="bus-row">
+         <span class="bus-lbl">Salida</span>
+         <span class="bus-val">Pendiente de confirmar horario</span>
+       </div>
+       <div class="bus-row">
+         <span class="bus-lbl">Recogida</span>
+         <span class="bus-val">Girona centro · Publicaremos punto exacto</span>
+       </div>
+       <div class="bus-row">
+         <span class="bus-lbl">Regreso</span>
+         <span class="bus-val">Desde Mas Vidal al finalizar la fiesta</span>
+       </div>
+     </div>
+   </div>
+ </section>
+
+ <!-- SEPARADOR CORAZÓN OLIVA -->
+ <div class="heart-divider" aria-hidden="true">
+   <svg viewBox="0 0 440 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <path d="M10 22 C85 10, 145 28, 196 18" stroke="#6D733E" stroke-width="1.6" stroke-linecap="round"/>
+     <path d="M244 18 C295 28, 355 10, 430 22" stroke="#6D733E" stroke-width="1.6" stroke-linecap="round"/>
+     <path d="M220 31 C220 31, 203 20, 203 11 C203 6, 207 3, 212 3 C216 3, 219 6, 220 9 C221 6, 224 3, 228 3 C233 3, 237 6, 237 11 C237 20, 220 31, 220 31 Z" stroke="#6D733E" stroke-width="2" fill="#FBF7EF"/>
+   </svg>
+ </div>
+
+ <!-- 9. DETALLES / REGALOS (FONDO RAYAS SUAVES) -->
+ <section class="striped-band" id="regalos">
+   <div class="container" style="text-align:center;">
+     <span class="kicker">Detalles</span>
+     <h2 class="section-title">Regalos</h2>
+     <div class="tiny-rule"></div>
+     <p class="lead-text">Vuestra presencia es lo que de verdad nos importa. Si además queréis tener un detalle con nosotros, os dejamos por aquí dos formas sencillas de hacerlo.</p>
+
+     <div class="gift-accordion">
+       <details class="editorial-acc">
+         <summary>Bizum</summary>
+         <div class="acc-body">
+           <p>Podéis enviarnos un Bizum con el concepto <strong>«Boda Vanessa y Alejandro»</strong> a cualquiera de nuestros teléfonos habituales.</p>
+         </div>
+       </details>
+
+       <details class="editorial-acc">
+         <summary>Transferencia bancaria</summary>
+         <div class="acc-body">
+           <p style="margin-bottom:10px;">Titulares: <strong>Vanessa Fernández &amp; Alejandro Lorenzini</strong></p>
+           <p style="font-family:monospace; color:var(--ink); margin-bottom:12px;" id="iban-val">ES00 0000 0000 0000 0000 0000</p>
+           <button type="button" class="pill-outline-btn" id="copy-iban">Copiar IBAN</button>
+         </div>
+       </details>
+     </div>
+   </div>
+ </section>
+
+ <!-- SEPARADOR CORAZÓN OLIVA -->
+ <div class="heart-divider" aria-hidden="true">
+   <svg viewBox="0 0 440 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <path d="M10 22 C85 10, 145 28, 196 18" stroke="#6D733E" stroke-width="1.6" stroke-linecap="round"/>
+     <path d="M244 18 C295 28, 355 10, 430 22" stroke="#6D733E" stroke-width="1.6" stroke-linecap="round"/>
+     <path d="M220 31 C220 31, 203 20, 203 11 C203 6, 207 3, 212 3 C216 3, 219 6, 220 9 C221 6, 224 3, 228 3 C233 3, 237 6, 237 11 C237 20, 220 31, 220 31 Z" stroke="#6D733E" stroke-width="2" fill="#FBF7EF"/>
+   </svg>
+ </div>
+
+ <!-- 10. PREGUNTAS FRECUENTES -->
+ <section class="info-section" id="faq">
+   <div class="container">
+     <span class="kicker">Antes de venir</span>
+     <h2 class="section-title">Preguntas frecuentes</h2>
+     <div class="tiny-rule"></div>
+
+     <div class="faq-list">
+       <details class="faq-box">
+         <summary>¿Pueden ir niños?</summary>
+         <div class="acc-body">Nos encantaría que disfrutéis de una velada pensada para adultos. Si necesitáis organizar algo para los peques, escribidnos y lo vemos juntos.</div>
+       </details>
+
+       <details class="faq-box">
+         <summary>¿Hay código de vestimenta?</summary>
+         <div class="acc-body">Etiqueta formal. El aperitivo y gran parte de la celebración en Mas Vidal son al aire libre, así que te recomendamos calzado cómodo.</div>
+       </details>
+
+       <details class="faq-box">
+         <summary>¿Habrá menú especial?</summary>
+         <div class="acc-body">Sí. Indícanos alergias o intolerancias al confirmar tu asistencia y lo preparamos todo.</div>
+       </details>
+
+       <details class="faq-box">
+         <summary>¿Dónde puedo aparcar?</summary>
+         <div class="acc-body">Mas Vidal cuenta con aparcamiento gratuito para invitados junto a la entrada principal.</div>
+       </details>
+     </div>
+   </div>
+ </section>
+
+ <!-- 11. COCHE JUST MARRIED + FOOTER VERDE OLIVA -->
+ <div class="car-closing">
+   <svg viewBox="0 0 280 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+     <!-- Carrocería trasera descapotable clásico -->
+     <path d="M68 95 C68 62, 212 62, 212 95 L220 128 C220 136, 212 142, 202 142 L78 142 C68 142, 60 136, 60 128 Z" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.4"/>
+     <path d="M84 92 L88 64 L192 64 L196 92" stroke="#6D733E" stroke-width="1.3"/>
+     <!-- Silueta novios dentro -->
+     <circle cx="122" cy="76" r="7" stroke="#6D733E" stroke-width="1.2"/>
+     <circle cx="158" cy="78" r="6.5" stroke="#6D733E" stroke-width="1.2"/>
+     <!-- Guirnalda floral trasera y cartel Just Married -->
+     <path d="M72 98 Q140 112, 208 98" stroke="#6D733E" stroke-width="1.3"/>
+     <rect x="114" y="104" width="52" height="24" rx="4" fill="#FBF7EF" stroke="#6D733E" stroke-width="1.1"/>
+     <text x="140" y="115" text-anchor="middle" fill="#6D733E" font-family="Cormorant Garamond, serif" font-style="italic" font-size="9">Just</text>
+     <text x="140" y="124" text-anchor="middle" fill="#6D733E" font-family="Cormorant Garamond, serif" font-style="italic" font-size="9">married</text>
+     <!-- Ruedas y parachoques -->
+     <rect x="64" y="138" width="22" height="18" rx="4" fill="#6D733E" fill-opacity="0.25" stroke="#6D733E" stroke-width="1.3"/>
+     <rect x="194" y="138" width="22" height="18" rx="4" fill="#6D733E" fill-opacity="0.25" stroke="#6D733E" stroke-width="1.3"/>
+     <line x1="56" y1="134" x2="224" y2="134" stroke="#6D733E" stroke-width="1.8"/>
+     <!-- Latas arrastrando -->
+     <path d="M126 135 L95 162 M136 135 L118 168 M146 135 L154 166 M156 135 L182 160" stroke="#6D733E" stroke-width="0.9"/>
+     <rect x="86" y="158" width="12" height="7" rx="2" transform="rotate(-18 86 158)" stroke="#6D733E" stroke-width="1.1"/>
+     <rect x="112" y="164" width="12" height="7" rx="2" transform="rotate(12 112 164)" stroke="#6D733E" stroke-width="1.1"/>
+     <rect x="150" y="162" width="12" height="7" rx="2" transform="rotate(-10 150 162)" stroke="#6D733E" stroke-width="1.1"/>
+     <rect x="178" y="156" width="12" height="7" rx="2" transform="rotate(20 178 156)" stroke="#6D733E" stroke-width="1.1"/>
+   </svg>
+ </div>
+
+ <footer class="olive-footer">
+   <div class="footer-inner">
+     <div class="footer-monogram">V &amp; A</div>
+     <div class="footer-date">26 de junio de 2027</div>
+     <div class="footer-rule"></div>
+     <div class="footer-sub">Coco’s Wedding · Girona, España</div>
+   </div>
+ </footer>
+
+ <script>
+   // 1. Cuenta atrás hasta el 26 de junio de 2027 a las 16:30
+   const targetDate = new Date('2027-06-26T16:30:00+02:00').getTime();
+   function tick() {
+     const diff = Math.max(0, targetDate - Date.now());
+     document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(3, '0');
+     document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+     document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+     document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+   }
+   tick();
+   setInterval(tick, 1000);
+
+   // 2. Botones de asistencia (Sí / No)
+   let attendChoice = 'Sí, allí estaré';
+   document.querySelectorAll('.choice-btn').forEach(btn => {
+     btn.addEventListener('click', () => {
+       document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
+       btn.classList.add('active');
+       attendChoice = btn.dataset.attend;
+     });
+   });
+
+   // 3. Interruptores (Acompañado / Niños)
+   document.querySelectorAll('.toggle-row').forEach(row => {
+     row.addEventListener('click', () => {
+       row.classList.toggle('on');
+       row.setAttribute('aria-checked', row.classList.contains('on'));
+     });
+   });
+
+   // 4. Chips de alergias
+   document.querySelectorAll('.chip-btn').forEach(chip => {
+     chip.addEventListener('click', () => chip.classList.toggle('active'));
+   });
+
+   // 5. Envío del formulario RSVP
+   document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+     e.preventDefault();
+     const nombre = document.getElementById('rsvp-name').value.trim();
+     const ok = document.getElementById('rsvp-ok');
+     ok.style.display = 'block';
+     ok.textContent = `¡Gracias, ${nombre}! Hemos registrado tu respuesta (${attendChoice}).`;
+     e.target.reset();
+   });
+
+   // 6. Carrusel de hoteles
+   let currentHotel = 0;
+   const slides = document.querySelectorAll('.hotel-slide');
+   const dots = document.querySelectorAll('.dot');
+   function showHotel(idx) {
+     currentHotel = (idx + slides.length) % slides.length;
+     slides.forEach((s, i) => s.classList.toggle('active', i === currentHotel));
+     dots.forEach((d, i) => d.classList.toggle('active', i === currentHotel));
+   }
+   document.getElementById('hotel-prev').addEventListener('click', () => showHotel(currentHotel - 1));
+   document.getElementById('hotel-next').addEventListener('click', () => showHotel(currentHotel + 1));
+
+   // 7. Copiar IBAN
+   const copyBtn = document.getElementById('copy-iban');
+   copyBtn.addEventListener('click', () => {
+     const iban = document.getElementById('iban-val').textContent.trim();
+     navigator.clipboard.writeText(iban).then(() => {
+       copyBtn.textContent = '¡Copiado!';
+       setTimeout(() => { copyBtn.textContent = 'Copiar IBAN'; }, 2000);
+     });
+   });
+ </script>
+</body>
+</html>
