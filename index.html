@@ -245,6 +245,107 @@ footer { color: var(--olive); }
  .hero-cover .hero-art{height:64%;width:100%}
 }
  
+ 
+ 
+/* TIMELINE · EL GRAN DÍA */
+.timeline-section{
+ background:#FDF6ED;
+ color:var(--espresso);
+ padding:82px 22px 100px;
+}
+.timeline-wrap{max-width:760px;margin:0 auto}
+.timeline-kicker{
+ margin:0 0 10px;
+ color:var(--olive);
+ font-size:12px;
+ letter-spacing:.34em;
+ text-transform:uppercase;
+}
+.timeline-section h2{
+ color:var(--olive);
+ font-size:clamp(54px,12vw,78px);
+ margin-bottom:52px;
+}
+.timeline{
+ position:relative;
+ max-width:650px;
+ margin:0 auto;
+ padding:8px 0;
+}
+.timeline::before{
+ content:"";
+ position:absolute;
+ top:25px;bottom:25px;left:50%;
+ width:1px;
+ transform:translateX(-50%);
+ background:linear-gradient(to bottom,transparent,rgba(124,129,73,.65) 8%,rgba(124,129,73,.65) 92%,transparent);
+}
+.timeline-item{
+ position:relative;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ min-height:178px;
+ margin:0 0 26px;
+}
+.timeline-item:last-child{margin-bottom:0}
+.timeline-item::before{
+ content:"";
+ position:absolute;
+ z-index:2;
+ left:50%;top:50%;
+ width:11px;height:11px;
+ border:2px solid var(--olive);
+ border-radius:50%;
+ background:#FDF6ED;
+ transform:translate(-50%,-50%);
+ box-shadow:0 0 0 5px #FDF6ED;
+}
+.timeline-item.left .timeline-art{grid-column:1;grid-row:1;justify-self:center}
+.timeline-item.left .timeline-copy{grid-column:2;grid-row:1;text-align:left;padding:12px 10px 12px 34px}
+.timeline-item.right .timeline-art{grid-column:2;grid-row:1;justify-self:center}
+.timeline-item.right .timeline-copy{grid-column:1;grid-row:1;text-align:right;padding:12px 34px 12px 10px}
+.timeline-art{
+ width:min(100%,190px);
+ height:125px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:var(--olive);
+}
+.timeline-art svg{width:100%;height:100%;overflow:visible}
+.timeline-time{
+ display:block;
+ color:var(--gold);
+ font-size:15px;
+ letter-spacing:.28em;
+ margin-bottom:5px;
+}
+.timeline-copy h3{
+ color:var(--olive);
+ font-family:"Cormorant Garamond",Georgia,serif;
+ font-size:clamp(29px,5vw,39px);
+ font-weight:400;
+ margin:0 0 7px;
+}
+.timeline-copy p{
+ color:#827E69;
+ font-size:17px;
+ line-height:1.45;
+ margin:0;
+}
+@media(max-width:520px){
+ .timeline-section{padding:68px 18px 78px}
+ .timeline-section h2{margin-bottom:36px}
+ .timeline-item{min-height:145px;margin-bottom:20px}
+ .timeline-art{height:105px;width:90%}
+ .timeline-item.left .timeline-copy{padding-left:22px}
+ .timeline-item.right .timeline-copy{padding-right:22px}
+ .timeline-copy h3{font-size:29px}
+ .timeline-copy p{font-size:15px}
+ .timeline-time{font-size:13px;letter-spacing:.2em}
+}
+ 
 </style>
 </head>
 <body>
@@ -303,16 +404,53 @@ footer { color: var(--olive); }
  
 <div class="garland"></div>
  
-<section class="alt" id="programa">
- <h2>Programa</h2>
- <img class="ill" src="public/ilustracion-olivo.png" alt="" onerror="this.remove()">
- <ul class="time">
-   <li><b>Viernes</b><span>Bienvenida y cena informal (por confirmar)</span></li>
-   <li><b>16:30</b><span>Ceremonia</span></li>
-   <li><b>Por confirmar</b><span>Cóctel y recepción</span></li>
-   <li><b>Por confirmar</b><span>Banquete con show cooking</span></li>
-   <li><b>Por confirmar</b><span>Fiesta</span></li>
- </ul>
+<section class="timeline-section" id="programa">
+ <div class="timeline-wrap">
+   <p class="timeline-kicker">EL DÍA QUE TANTO ESPERAMOS</p>
+   <h2>El gran día</h2>
+   <div class="timeline" aria-label="Programa de la boda">
+     <article class="timeline-item left">
+       <div class="timeline-art" aria-hidden="true">
+         <svg viewBox="0 0 120 100"><path d="M60 17c-13-18-42-5-35 17 5 17 35 40 35 40s30-23 35-40C102 12 73-1 60 17Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M60 30c-7-10-20-4-17 7 2 7 17 20 17 20s15-13 17-20c3-11-10-17-17-7Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+       </div>
+       <div class="timeline-copy">
+         <span class="timeline-time">16:30</span>
+         <h3>Ceremonia</h3>
+         <p>El comienzo de nuestra historia como marido y mujer</p>
+       </div>
+     </article>
+     <article class="timeline-item right">
+       <div class="timeline-art" aria-hidden="true">
+         <svg viewBox="0 0 120 100"><path d="M24 20h26l-4 35H29L24 20Zm46 0h26l-5 35H75l-5-35Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M28 20c0-10 18-10 18 0M74 20c0-10 18-10 18 0M42 55l-5 30m45-30 5 30M35 85h5m40 0h5M54 15l12 12m-12 0 12-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+       </div>
+       <div class="timeline-copy">
+         <span class="timeline-time">18:30</span>
+         <h3>Cóctel</h3>
+         <p>Brindis, aperitivo y el placer de celebrar juntos</p>
+       </div>
+     </article>
+     <article class="timeline-item left">
+       <div class="timeline-art" aria-hidden="true">
+         <svg viewBox="0 0 120 100"><ellipse cx="60" cy="51" rx="43" ry="28" fill="none" stroke="currentColor" stroke-width="2.2"/><ellipse cx="60" cy="51" rx="34" ry="20" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M47 48c8-11 20-11 27 0-8 12-19 12-27 0Zm13-13v-9m-5 0h10M21 83h78" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+       </div>
+       <div class="timeline-copy">
+         <span class="timeline-time">21:00</span>
+         <h3>Cena</h3>
+         <p>Una mesa compartida, sabores especiales y muchos recuerdos</p>
+       </div>
+     </article>
+     <article class="timeline-item right">
+       <div class="timeline-art" aria-hidden="true">
+         <svg viewBox="0 0 120 100"><path d="M60 13v13m-6-7h12M28 30l7 7m-3-12 7 7m48-2 7-7m-4 14 8-8M60 39c-9 0-16 7-16 16s7 16 16 16 16-7 16-16-7-16-16-16Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m60 39 5 16-5 16-5-16 5-16Zm-32 48 10-13 9 13m26 0 9-13 10 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+       </div>
+       <div class="timeline-copy">
+         <span class="timeline-time">23:30</span>
+         <h3>Fiesta</h3>
+         <p>Que la música suene y la noche no tenga prisa por terminar</p>
+       </div>
+     </article>
+   </div>
+ </div>
 </section>
  
 <section id="vestimenta">
@@ -350,7 +488,7 @@ footer { color: var(--olive); }
        <h3>Best Western Premier CMC Girona</h3>
        <div class="pct">20%</div><small>de descuento sobre la tarifa estándar, con desayuno</small>
        <ul><li>Habitación Superior: +10 €/noche · Triple: +40 €/noche</li><li>Parking privado: 18 €/noche</li><li>Código: <strong>COCOS WEDDING – Alejandro &amp; Vanessa</strong></li><li><a href="tel:+34972400500">+34 972 400 500</a></li><li><a href="mailto:info@hotelcmcgirona.com">info@hotelcmcgirona.com</a></li></ul>
-       <div class="note">Para aplicar el descuento, reservad directamente con el hotel por teléfono o email. El código no funciona en su web.</div>
+       <div class="note">Para aplicar el descuento, reservad directamente con el hotel por teléfono o email.</div>
        <a class="btn" href="mailto:info@hotelcmcgirona.com?subject=Reserva%20boda%20Vanessa%20%26%20Alejandro%20-%20COCOS%20WEDDING">Escribir al hotel</a>
      </article>
    </div>
