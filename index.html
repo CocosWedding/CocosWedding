@@ -516,40 +516,81 @@ input, select, textarea{
 
 
 
-/* CORRECCIÓN DEFINITIVA DE FONDO: UN SOLO CREMA EN TODA LA PÁGINA */
+
+
+
+
+/* CORRECCIÓN: FONDO UNIFICADO SIN TAPAR ILUSTRACIONES NI ELEMENTOS */
 :root{
- --paper:#FFF9F0 !important;
- --paper2:#FFF9F0 !important;
- --linen:#FFF9F0 !important;
- --lemon:#FFF9F0 !important;
-}
-/* Fondo base para todas las secciones y contenedores, incluidos los div del contador */
-html, body, body *:not(button):not(.btn):not(input):not(select):not(textarea):not(#snd):not(video){
- background-color:#FFF9F0 !important;
+ --paper:#F7F2E8 !important;
+ --paper2:#F7F2E8 !important;
+ --linen:#F7F2E8 !important;
+ --lemon:#F7F2E8 !important;
+ --olive:#7C8149 !important;
+ --sage:#7C8149 !important;
+ --gold:#7C8149 !important;
 }
 html, body{
- background:#FFF9F0 !important;
+ background:#F7F2E8 !important;
 }
 body{
  color:#454A2B;
 }
-/* Mantener el oliva en botones y elementos de acción */
+/* Solo superficies principales: no aplicar fondos a todos los elementos hijos. */
+body > main,
+main,
+section,
+section.alt,
+.alt,
+header.hero-cover,
+#cuenta, #historia, #detalles, #programa, #vestimenta,
+#regalos, #alojamiento, #recuerdos, #rsvp, #video,
+.timeline-section,
+footer,
+.frame, .hotel, details, .note{
+ background-color:#F7F2E8 !important;
+}
+/* La ilustración debe quedar libre y visible detrás de los textos y del marco. */
+.hero-cover{
+ background:#F7F2E8 !important;
+ overflow:hidden;
+}
+.hero-cover .hero-border,
+.hero-cover .hero-content,
+.hero-cover .hero-title,
+.hero-cover .hero-date,
+.hero-cover .hero-place,
+.hero-cover .hero-art{
+ background:transparent !important;
+}
+.hero-cover .hero-border{
+ z-index:3;
+ pointer-events:none;
+}
+.hero-cover .hero-art{
+ z-index:2;
+}
+/* El programa es una imagen completa: no añadirle fondos opacos por encima. */
+.timeline-image-wrap,
+.timeline-full-art{
+ background:transparent !important;
+}
+.timeline-section{
+ padding:0 !important;
+}
+/* Controles conservan el oliva; los campos mantienen el crema de la web. */
 .btn, button.btn, .hero-cover .hero-pill{
- background-color:#7C8149 !important;
- color:#FFF9F0 !important;
+ background:#7C8149 !important;
  border-color:#7C8149 !important;
+ color:#F7F2E8 !important;
 }
 #snd{
- background-color:#FFF9F0 !important;
+ background:#F7F2E8 !important;
  color:#7C8149 !important;
- border-color:#7C8149 !important;
 }
 input, select, textarea{
- background-color:#FFF9F0 !important;
+ background:#F7F2E8 !important;
  color:#454A2B !important;
-}
-.timeline-item::before{
- background-color:#FFF9F0 !important;
 }
 
 </style>
