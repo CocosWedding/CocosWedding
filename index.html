@@ -734,7 +734,38 @@ input, select, textarea, #snd {
  background-color: #7C8149 !important;
  color: #FDF6EB !important;
 }
+/* UNIFICACIÓN TOTAL DEL FONDO CREMA Y FUSIÓN DE ILUSTRACIONES */
+:root {
+  --paper: #F7F2E8 !important;
+  --paper2: #F7F2E8 !important;
+  --linen: #F7F2E8 !important;
+  --lemon: #F7F2E8 !important;
+}
 
+html, body, main, section, section.alt, .alt,
+#cuenta, #historia, #detalles, #programa, #vestimenta,
+#regalos, #alojamiento, #recuerdos, #rsvp, #video,
+.timeline-section, footer, .hero-cover,
+.frame, .hotel, details, .note {
+  background-color: #F7F2E8 !important;
+  background-image: none !important;
+}
+
+/* Elimina sombras grises de las cajas para que se fundan con el fondo */
+.frame, .hotel, details {
+  box-shadow: none !important;
+}
+
+/* Hace transparente el fondo gris/blanco de las ilustraciones JPG */
+.hero-cover .hero-art,
+.timeline-full-art,
+.timeline-illustration,
+.ill {
+  background: transparent !important;
+  background-color: transparent !important;
+  mix-blend-mode: multiply !important;
+}
+ 
 </style>
 </head>
 <body>
