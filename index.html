@@ -1139,8 +1139,8 @@ const aud = $('aud');
 const snd = $('snd');
 
 /* APERTURA DEL SOBRE: IDs que sí existen en el HTML publicado */
-const envelope = document.querySelector('.envelope');
-const inviteOverlay = $('invite-overlay');
+const envelope = $('env');
+const inviteOverlay = $('invite');
 const openButton = $('open');
 const tapButton = $('tap');
 
@@ -1158,8 +1158,8 @@ function abrirSobre(event) {
 
  // Permite que la solapa y la tarjeta terminen su animación antes de cerrar la portada.
  window.setTimeout(() => {
-   inviteOverlay.classList.add('closing');
- }, 2300);
+ inviteOverlay.classList.add('done');
+}, 1300);
 
  // La música empieza tras la interacción del usuario, como exige el navegador.
  if (aud) {
