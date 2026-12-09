@@ -1134,67 +1134,147 @@ EH9MJjIbEk3lBBAQq481nMHy5QhI2doqLo9VRCNS7ouU8YiZQk2wdk+Vp28QefqsLlQeirHv4JrvPmyY
 <button id="snd" aria-label="Activar o silenciar la música">♪</button>
 
 <script>
-const $=id=>document.getElementById(id), aud=$('aud'), snd=$('snd');
+const $ = id => document.getElementById(id);
+const aud = $('aud');
+const snd = $('snd');
+
+/* APERTURA DEL SOBRE: IDs que sí existen en el HTML publicado */
+const envelope = document.querySelector('.envelope');
+const inviteOverlay = $('invite-overlay');
+const openButton = $('open');
+const tapButton = $('tap');
+
 let sobreAbierto = false;
-const abrir = () => {
- if (sobreAbierto) return;
- sobreAbier
-to = true;
- const env = $('env');
- const invite = $('invite');
- if (!env || !invite) return;
- env.classList.add('open');
- const openButton = $('open');
- const tapButton = $('tap');
+
+function abrirSobre(event) {
+ if (event) event.preventDefault();
+ if (sobreAbierto || !envelope || !inviteOverlay) return;
+
+ sobreAbierto = true;
+ envelope.classList.add('open');
+
  if (openButton) openButton.disabled = true;
  if (tapButton) tapButton.disabled = true;
- env.setAttribute('aria-label', 'Invitación abierta');
- setTimeout(() => invite.classList.add('done'), 750);
+
+ // Permite que la solapa y la tarjeta terminen su animación antes de cerrar la portada.
+ window.setTimeout(() => {
+   inviteOverlay.classList.add('closing');
+ }, 2300);
+
+ // La música empieza tras la interacción del usuario, como exige el navegador.
  if (aud) {
-   aud.volume = .5;
-   aud.play().then(() => { if (snd) snd.style.opacity = 1; })
-     .catch(() => { if (snd) snd.style.opacity = .5; });
+   aud.volume = 0.5;
+   const playPromise = aud.play();
+   if (playPromise && typeof playPromise.then === 'function') {
+     playPromise.then(() => {
+       if (snd) snd.style.opacity = '1';
+     }).catch(() => {
+       if (snd) snd.style.opacity = '0.5';
+     });
+   }
  }
-};
-// Se puede abrir tocando el sello, la imagen o cualquier zona del sobre.
-const envEl = $('env');
-if (envEl) {
- envEl.addEventListener('click', abrir);
- envEl.addEventListener('keydown', e => {
-   if (e.key === 'Enter' || e.key === ' ') {
-     e.preventDefault();
-     abrir();
+}
+
+// Toda la superficie del sobre responde al toque.
+if (envelope) {
+ envelope.addEventListener('click', abrirSobre);
+}
+
+// Los botones también responden directamente; la función evita aperturas duplicadas.
+if (openButton) {
+ openButton.addEventListener('click', abrirSobre);
+}
+if (tapButton) {
+ tapButton.addEventListener('click', abrirSobre);
+}
+
+// Accesibilidad con teclado.
+if (envelope) {
+ envelope.setAttribute('tabindex', '0');
+ envelope.setAttribute('role', 'button');
+ envelope.setAttribute('aria-label', 'Abrir invitación de boda');
+ envelope.addEventListener('keydown', event => {
+   if (event.key === 'Enter' || event.key === ' ') {
+     abrirSobre(event);
    }
  });
 }
-const openButton = $('open');
-const tapButton = $('tap');
-if (openButton) openButton.addEventListener('click', e => { e.stopPropagation(); abrir(); });
-if (tapButton) tapButton.addEventListener('click', e => { e.stopPropagation(); abrir(); });
-snd.onclick=()=>{if(aud.paused){aud.play();snd.style.opacity=1}else{aud.pause();snd.style.opacity=.5}};
-const target=new Date("2027-06-26T16:30:00");
-function tick(){
- let t=target-new Date();
- if(t<=0){$('fin').textContent="Hoy es el día";t=0}
- const p=(n,l)=>String(n).padStart(l,"0");
- $('d').textContent=p(Math.floor(t/864e5),3);
- $('h').textContent=p(Math.floor(t/36e5)%24,2);
- $('m').textContent=p(Math.floor(t/6e4)%60,2);
- $('s').textContent=p(Math.floor(t/1e3)%60,2);
+
+// Control de música.
+if (snd && aud) {
+ snd.addEventListener('click', () => {
+   if (aud.paused) {
+     aud.play().then(() => {
+       snd.style.opacity = '1';
+     }).catch(() => {
+       snd.style.opacity = '0.5';
+     });
+   } else {
+     aud.pause();
+     snd.style.opacity = '0.5';
+   }
+ });
 }
-tick();setInterval(tick,1000);
-document.querySelectorAll('[name=asistencia]').forEach(r=>r.onchange=()=>{
- if(r.checked)$('si').style.display=r.value==="Sí"?"grid":"none";
+
+// Cuenta atrás.
+const target = new Date('2027-06-26T16:30:00');
+function tick() {
+ const d = $('d'), h = $('h'), m = $('m'), s = $('s');
+ if (!d || !h || !m || !s) return;
+
+ let t = target - new Date();
+ if (t <= 0) {
+   const fin = $('fin');
+   if (fin) fin.textContent = 'Hoy es el día';
+   t = 0;
+ }
+ const pad = (n, length) => String(n).padStart(length, '0');
+ d.textContent = pad(Math.floor(t / 864e5), 3);
+ h.textContent = pad(Math.floor(t / 36e5) % 24, 2);
+ m.textContent = pad(Math.floor(t / 6e4) % 60, 2);
+ s.textContent = pad(Math.floor(t / 1e3) % 60, 2);
+}
+tick();
+window.setInterval(tick, 100
+0);
+
+// Mostrar/ocultar campos del RSVP según asistencia.
+document.querySelectorAll('[name=asistencia]').forEach(radio => {
+ radio.addEventListener('change', () => {
+   if (radio.checked) {
+     const camposSi = $('si');
+     if (camposSi) camposSi.style.display = radio.value === 'Sí' ? 'grid' : 'none';
+   }
+ });
 });
-$('f').onsubmit=async e=>{
- e.preventDefault();const f=e.target,m=$('msg');
- if(f.action.includes('TU_ID')){m.textContent="Falta configurar el formulario (ver instrucciones).";return}
- try{
-   const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-   if(r.ok){m.textContent="¡Gracias! Hemos recibido tu respuesta.";f.reset()}
-   else throw new Error("Error de envío");
- }catch(_){m.textContent="No se ha podido enviar. Inténtalo de nuevo o escríbenos."}
-};
+
+// Envío del RSVP.
+const form = $('f');
+if (form) {
+ form.addEventListener('submit', async event => {
+   event.preventDefault();
+   const message = $('msg');
+   if (form.action.includes('TU_ID')) {
+     if (message) message.textContent = 'Falta configurar el formulario (ver instrucciones).';
+     return;
+   }
+   try {
+     const response = await fetch(form.action, {
+       method: 'POST',
+       body: new FormData(form),
+       headers: { Accept: 'application/json' }
+     });
+     if (response.ok) {
+       if (message) message.textContent = '¡Gracias! Hemos recibido tu respuesta.';
+       form.reset();
+     } else {
+       throw new Error('Error de envío');
+     }
+   } catch (error) {
+     if (message) message.textContent = 'No se ha podido enviar. Inténtalo de nuevo o escríbenos.';
+   }
+ });
+}
 </script>
 </body>
 </html>
