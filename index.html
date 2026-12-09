@@ -1235,8 +1235,7 @@ function tick() {
  s.textContent = pad(Math.floor(t / 1e3) % 60, 2);
 }
 tick();
-window.setInterval(tick, 100
-0);
+window.setInterval(tick, 1000);
 
 // Mostrar/ocultar campos del RSVP según asistencia.
 document.querySelectorAll('[name=asistencia]').forEach(radio => {
