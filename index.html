@@ -744,6 +744,15 @@ html,body,body>main,main,header,footer,section,section.alt,.alt,#invite,.env,#cu
 .hero-cover .hero-content,.hero-cover .hero-title,.hero-cover .hero-date,.hero-cover .hero-place{background:transparent!important;}
 /* Mantener oliva en botones y controles, sin alterar sus fondos */
 .btn,.hero-pill{background:#7C8149!important;color:#FDF6EB!important;}
+
+/* CORRECCIÓN FRANJAS BLANCAS: los separadores .garland usaban una ilustración SVG
+  con fondo casi blanco. Se elimina esa imagen y se conserva el crema uniforme. */
+.garland {
+ background: #FDF6EB !important;
+ background-image: none !important;
+ background-color: #FDF6EB !important;
+}
+
 </style>
 </head>
 <body>
@@ -1146,7 +1155,7 @@ form.addEventListener('submit', async event => {
       form.reset();
     } else {
       throw new Error('Error de envío');
-    }
+        }
   } catch (error) {
     if (message) message.textContent = 'No se ha podido enviar. Inténtalo de nuevo o escríbenos.';
   }
@@ -1154,4 +1163,4 @@ form.addEventListener('submit', async event => {
 }
 </script>
 </body>
-</html>
+</html>  
