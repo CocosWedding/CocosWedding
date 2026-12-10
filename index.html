@@ -67,9 +67,13 @@ h1 span{display:block;font-size:.42em;color:var(--olive)}
 .dato{font:500 26px "Cormorant Garamond",serif;color:var(--deep);margin:.6em 0 0}
 .banda{width:calc(100% + 44px);max-width:none;margin:44px -22px 0}@media(min-width:800px){.banda{width:100%;max-width:1000px;margin:56px auto 0}}
 #programa{padding:22px 14px}
-.dia{max-width:440px;margin:0 auto;border:1px solid var(--line);padding:22px 8px 14px}
+.dia{max-width:440px;margin:0 auto;padding:0}
 .dia h2{font-size:clamp(40px,12vw,52px);margin:2px 0 0}
 .dia .rule{margin:10px auto 14px;width:40px}
+.lugares{display:grid;gap:56px;max-width:560px;margin:0 auto}
+.lugar img{width:100%;max-width:380px;margin:0 auto 18px}
+.lugar .big{font-size:36px;line-height:1.15;margin:.1em 0 .2em}
+.lugar .btn{margin-top:10px}
 .tl{position:relative;max-width:420px;margin:0 auto}
 .tl::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:1px;background:var(--line)}
 .tl .tr{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:16px;height:clamp(104px,16.5svh,150px)}
@@ -180,17 +184,25 @@ video{width:100%;max-width:900px;max-height:75vh;background:var(--deep)}
 <section class="stripes" id="detalles">
 <p class="eyebrow">Detalles</p>
 <h2>Cuándo y dónde</h2><div class="rule"></div>
-<img src="public/ilustracion-masvidal.svg" alt="Mas Vidal" style="max-width:340px;margin-bottom:26px" onerror="this.remove()">
-<div class="card">
-  <p class="lab">Lugar</p>
-  <p class="big">Mas Vidal</p>
-  <p>Vilafreser, Girona</p>
-  <p class="dato">26.06.2027</p>
-  <p>Ceremonia a las 16:30</p>
-  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Mas+Vidal+Vilafreser+Girona" target="_blank" rel="noopener">Cómo llegar</a>
+<div class="lugares">
+  <article class="lugar">
+    <img src="public/ilustracion-iglesia.webp" width="900" height="791" loading="lazy" decoding="async" alt="Ilustración de la Parròquia de Santa Susanna del Mercadal">
+    <p class="lab">Ceremonia</p>
+    <p class="big">Parròquia de Santa Susanna del Mercadal</p>
+    <p class="dato">26.06.2027</p>
+    <p>Ceremonia a las 16:30</p>
+    <a class="btn" href="https://maps.app.goo.gl/tkqMPXNbVoq2N1Ao9?g_st=ic" target="_blank" rel="noopener">Cómo llegar</a>
+  </article>
+  <article class="lugar">
+    <img src="public/ilustracion-masvidal.webp" width="1000" height="663" loading="lazy" decoding="async" alt="Ilustración de Mas Vidal">
+    <p class="lab">Recepción</p>
+    <p class="big">Mas Vidal</p>
+    <p>Vilafreser, Girona</p>
+    <p class="dato">26.06.2027</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Mas+Vidal+Vilafreser+Girona" target="_blank" rel="noopener">Cómo llegar</a>
+  </article>
 </div>
 </section>
-<div class="flourish"></div>
 
 <section id="programa">
 <div class="dia">
