@@ -13,7 +13,7 @@
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 "Work Sans",sans-serif}
-img{max-width:100%;display:block;margin:0 auto}
+img{max-width:100%;height:auto;display:block;margin:0 auto}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-style:italic;color:var(--deep);margin:0}
 h2{font-size:clamp(36px,9vw,52px);line-height:1.1;margin:.25em 0 0}
 h3{font-size:28px}
@@ -44,13 +44,13 @@ section{padding:72px 22px;text-align:center}
 
 /* Portada */
 .hero{padding:56px 14px 0;text-align:center}
-.hero-in{position:relative;border:1px solid var(--line);padding:56px 12px 0;max-width:640px;margin:0 auto;overflow:hidden}
+.hero-in{position:relative;border:1px solid var(--line);padding:56px 12px 0;max-width:640px;margin:0 auto}
 .pill{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--olive);color:var(--bg);border-radius:99px;padding:8px 24px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap}
 h1{font-size:clamp(60px,19vw,112px);font-weight:400;line-height:1.02}
 h1 span{display:block;font-size:.42em;color:var(--olive)}
 .hero-date{letter-spacing:.2em;margin:14px 0 0}
 .hero-place{letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--olive)}
-.hero-art{width:100%;max-width:560px;height:auto;margin-top:-10px}
+.hero-art{width:calc(100% + 24px);max-width:none;margin:-24px -12px 0}
 
 /* Cuenta atrás */
 .band{background:var(--deep);color:var(--bg);padding:56px 10px}
@@ -65,8 +65,13 @@ h1 span{display:block;font-size:.42em;color:var(--olive)}
 .lab{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--olive)}
 .big{font:italic 500 44px/1.2 "Cormorant Garamond",serif;color:var(--deep);margin:.1em 0}
 .dato{font:500 26px "Cormorant Garamond",serif;color:var(--deep);margin:.6em 0 0}
-#programa{padding:30px 10px}
-#programa img{width:100%;max-width:640px}
+.tl{max-width:420px;margin:0 auto}
+.tl article{position:relative;padding-bottom:48px}
+.tl article:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:8px;height:32px;width:1px;background:var(--line)}
+.tl img{width:min(62%,230px);margin-bottom:14px}
+.tl time{display:block;font-size:13px;letter-spacing:.3em;color:var(--olive)}
+.tl h3{font-size:38px;font-style:normal;margin-top:2px}
+.tl p{font:italic 400 21px/1.4 "Cormorant Garamond",serif;max-width:300px;margin:6px auto 0}
 
 /* Tarjetas, carrusel y filas */
 .cw{max-width:560px;margin:0 auto}
@@ -180,7 +185,14 @@ video{width:100%;max-width:900px;max-height:75vh;background:var(--deep)}
 <div class="flourish"></div>
 
 <section id="programa">
-<img src="public/timeline.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Programa de la boda: ceremonia 16:30, cóctel 18:30, cena 21:00 y fiesta 23:30">
+<p class="eyebrow">El día que tanto esperamos</p>
+<h2>El gran día</h2><div class="rule"></div>
+<div class="tl">
+  <article><img src="public/tl-ceremonia.webp" width="300" height="315" loading="lazy" alt=""><time>16:30</time><h3>Ceremonia</h3><p>El comienzo de nuestra historia como marido y mujer</p></article>
+  <article><img src="public/tl-coctel.webp" width="315" height="325" loading="lazy" alt=""><time>18:30</time><h3>Cóctel</h3><p>Brindis, aperitivo y el placer de celebrar juntos</p></article>
+  <article><img src="public/tl-cena.webp" width="325" height="300" loading="lazy" alt=""><time>21:00</time><h3>Cena</h3><p>Una mesa compartida, sabores especiales y muchos recuerdos</p></article>
+  <article><img src="public/tl-fiesta.webp" width="350" height="320" loading="lazy" alt=""><time>23:30</time><h3>Fiesta</h3><p>Que la música suene y la noche no tenga prisa por terminar</p></article>
+</div>
 </section>
 
 <section id="vestimenta">
