@@ -66,14 +66,15 @@ h1 span{display:block;font-size:.42em;color:var(--olive)}
 .big{font:italic 500 44px/1.2 "Cormorant Garamond",serif;color:var(--deep);margin:.1em 0}
 .dato{font:500 26px "Cormorant Garamond",serif;color:var(--deep);margin:.6em 0 0}
 .banda{width:calc(100% + 44px);max-width:none;margin:44px -22px 0}@media(min-width:800px){.banda{width:100%;max-width:1000px;margin:56px auto 0}}
-.tl{max-width:420px;margin:0 auto}
-.tl article{position:relative;padding-bottom:48px}
-.tl article:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:8px;height:32px;width:1px;background:var(--line)}
-.eyebrow,.lab,.tl time,.foot p,.pill{text-indent:.3em}.count small{text-indent:.25em}.hero-date,.hero-place{text-indent:.2em}
-.tl img{width:min(62%,230px);margin-bottom:14px}
-.tl time{display:block;font-size:13px;letter-spacing:.3em;color:var(--olive)}
-.tl h3{font-size:38px;font-style:normal;margin-top:2px}
-.tl p{font:italic 400 21px/1.4 "Cormorant Garamond",serif;max-width:300px;margin:6px auto 0}
+.tl{max-width:440px;margin:0 auto;text-align:center}
+.tl article{width:66%;margin:0 auto 0 0}
+.tl article:nth-of-type(even){margin:0 0 0 auto}
+.tl img{width:min(100%,260px);margin:0 auto 6px}
+.tl h3{font-size:40px;font-style:italic;margin:0}
+.tl time{display:block;font-size:13px;letter-spacing:.3em;color:var(--olive);margin-top:4px}
+.tl p{font:italic 400 19px/1.35 "Cormorant Garamond",serif;max-width:240px;margin:8px auto 0}
+.tl .sq{display:block;width:88px;height:64px;margin:6px 0 10px calc(50% - 44px)}
+.tl .sq.r{transform:scaleX(-1)}
 
 /* Tarjetas, carrusel y filas */
 .cw{max-width:560px;margin:0 auto}
@@ -189,10 +190,13 @@ video{width:100%;max-width:900px;max-height:75vh;background:var(--deep)}
 <p class="eyebrow">El día que tanto esperamos</p>
 <h2>El gran día</h2><div class="rule"></div>
 <div class="tl">
-  <article><img src="public/tl-ceremonia.webp" width="300" height="315" loading="lazy" alt=""><time>16:30</time><h3>Ceremonia</h3><p>El comienzo de nuestra historia como marido y mujer</p></article>
-  <article><img src="public/tl-coctel.webp" width="402" height="325" style="width:min(79%,293px)" loading="lazy" alt=""><time>18:30</time><h3>Cóctel</h3><p>Brindis, aperitivo y el placer de celebrar juntos</p></article>
-  <article><img src="public/tl-cena.webp" width="325" height="300" loading="lazy" alt=""><time>21:00</time><h3>Cena</h3><p>Una mesa compartida, sabores especiales y muchos recuerdos</p></article>
-  <article><img src="public/tl-fiesta.webp" width="376" height="320" style="width:min(67%,247px)" loading="lazy" alt=""><time>23:30</time><h3>Fiesta</h3><p>Que la música suene y la noche no tenga prisa por terminar</p></article>
+  <article><img src="public/tl-ceremonia.webp" width="300" height="315" loading="lazy" alt=""><h3>Ceremonia</h3><time>16:30</time><p>El comienzo de nuestra historia como marido y mujer</p></article>
+  <svg class="sq" viewBox="0 0 88 64" aria-hidden="true"><path d="M6 8C30 -2 58 6 52 24C48 36 30 32 36 22C42 14 62 24 70 42C74 50 78 56 84 58" fill="none" stroke="#7C8149" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <article><img src="public/tl-coctel.webp" width="402" height="325" loading="lazy" alt="" style="width:100%"><h3>Cóctel</h3><time>18:30</time><p>Brindis, aperitivo y el placer de celebrar juntos</p></article>
+  <svg class="sq r" viewBox="0 0 88 64" aria-hidden="true"><path d="M6 8C30 -2 58 6 52 24C48 36 30 32 36 22C42 14 62 24 70 42C74 50 78 56 84 58" fill="none" stroke="#7C8149" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <article><img src="public/tl-cena.webp" width="325" height="300" loading="lazy" alt=""><h3>Cena</h3><time>21:00</time><p>Una mesa compartida, sabores especiales y muchos recuerdos</p></article>
+  <svg class="sq" viewBox="0 0 88 64" aria-hidden="true"><path d="M6 8C30 -2 58 6 52 24C48 36 30 32 36 22C42 14 62 24 70 42C74 50 78 56 84 58" fill="none" stroke="#7C8149" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <article><img src="public/tl-fiesta.webp" width="376" height="320" loading="lazy" alt="" style="width:100%"><h3>Fiesta</h3><time>23:30</time><p>Que la música suene y la noche no tenga prisa por terminar</p></article>
 </div>
 </section>
 
