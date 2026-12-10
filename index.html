@@ -44,7 +44,7 @@ section{padding:72px 22px;text-align:center}
 .seal-hit:focus-visible{outline:2px solid var(--olive);outline-offset:5px}
 
 /* Portada */
-.hero{background:#5A5C47;padding-top:18px;text-align:center;line-height:0}.portada{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.first{display:flex;flex-direction:column;min-height:100svh;background:#5A5C47}.hero{flex:1;display:flex;align-items:center;justify-content:center;padding:14px 0;line-height:0}.portada{display:block;width:100%;max-width:560px;height:auto}.foto{line-height:0}.foto img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero-in{position:relative;border:1px solid var(--line);padding:56px 12px 0;max-width:640px;margin:0 auto}
 .pill{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--olive);color:var(--bg);border-radius:99px;padding:8px 24px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap}
 h1{font-size:clamp(60px,19vw,112px);font-weight:400;line-height:1.02}
@@ -156,10 +156,12 @@ video{width:100%;max-width:900px;max-height:75vh;background:var(--deep)}
 </div>
 </div>
 
+<div class="first">
 <header class="hero" id="inicio">
 <h1 class="sr">Vanessa &amp; Alejandro · 26 de junio de 2027 · Mas Vidal, Girona</h1>
-<img class="portada" src="public/portada.webp" width="1100" height="1090" decoding="async" fetchpriority="high" alt="Vanessa &amp; Alejandro, 26 · 06 · 2027, Mas Vidal · Girona">
+<img class="portada" src="public/portada-nombres.webp" width="1100" height="461" decoding="async" fetchpriority="high" alt="Vanessa &amp; Alejandro, 26 · 06 · 2027, Mas Vidal · Girona">
 </header>
+<div class="foto"><img src="public/portada-foto.webp" width="1100" height="622" decoding="async" alt="The beginning of forever"></div>
 
 <section class="band" id="cuenta">
 <p class="eyebrow">Empieza la cuenta atrás</p>
@@ -171,6 +173,7 @@ video{width:100%;max-width:900px;max-height:75vh;background:var(--deep)}
 </div>
 <p id="fin">para nuestra boda</p>
 </section>
+</div>
 
 <section id="historia" class="hist">
 <div class="wrap">
